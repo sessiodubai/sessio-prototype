@@ -198,7 +198,7 @@ export interface AuditEvent {
   timestamp: string;
   /** True when the event was written by the autonomous scheduled run. */
   automatic?: boolean;
-  /** What started the run: 'schedule', 'manual' (button) or 'startup'. */
+  /** What started the run: 'schedule', 'manual' (button), 'startup' or 'reset'. */
   trigger?: string;
 }
 

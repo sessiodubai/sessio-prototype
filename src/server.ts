@@ -110,7 +110,7 @@ const server = createServer(async (req, res) => {
       const wanted = String(url.searchParams.get('scenario') ?? '');
       const scenario = (SCENARIOS.includes(wanted) ? wanted : bootScenario) as Scenario;
       applyScenario(scenario, true);
-      const run = runAutomaticCheck('startup');
+      const run = runAutomaticCheck('reset');
       json(res, 200, {
         run,
         ...automationState(),

@@ -25,7 +25,7 @@ import { buildSnapshot } from './snapshot';
 import type { ProposalDraft } from './engine';
 import type { ConfidenceResult, Dataset, EmailMessage, Proposal, ProposalOrigin, SimulationResult } from './types';
 
-export type AutomationTrigger = 'schedule' | 'manual' | 'startup';
+export type AutomationTrigger = 'schedule' | 'manual' | 'startup' | 'reset';
 export type AutomationOutcome = 'proposal_prepared' | 'escalated' | 'no_risk' | 'error';
 
 export { AUTOMATION_ACTOR };
