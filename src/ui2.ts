@@ -98,6 +98,90 @@ export function renderDashboard(): string {
   .mail-body{margin:0;padding:14px 16px;white-space:pre-wrap;font-size:12.8px;line-height:1.95;font-family:inherit;background:#fff;color:var(--ink)}
   .mini{font-size:11.5px;padding:5px 12px;border-radius:7px;white-space:nowrap}
   .small{font-size:11.5px}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tw table{min-width:520px}
+  details.card > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;flex-wrap:wrap}
+  details.card > summary::-webkit-details-marker{display:none}
+  details.card > summary::before{content:'▸';color:var(--muted);font-size:12px}
+  details.card[open] > summary::before{content:'▾'}
+  details.card[open] > summary{margin-bottom:16px}
+  details.q{display:inline-flex;margin-left:2px}
+  details.q > summary{list-style:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer}
+  details.q > summary::-webkit-details-marker{display:none}
+  details.q[open] > summary{background:var(--teal-soft);border-color:var(--teal);color:#0b6b6d}
+  details.q p{margin:8px 0 0;font-size:12px;font-weight:400;color:var(--muted);line-height:1.7;max-width:620px}
+  .kpi-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .kpi-head .ico{width:17px;height:17px;color:var(--muted);flex:0 0 auto;display:inline-flex}
+  .kpi-head .ico svg{width:17px;height:17px}
+  .kpi-head .lbl{margin:0}
+  .kpi-body{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .kpi-body .val{font-size:34px}
+  .kpi.bad .kpi-head .ico{color:var(--red)}
+  .kpi.warn .kpi-head .ico{color:var(--amber)}
+  .ring{width:52px;height:52px;flex:0 0 auto;display:inline-flex}
+  .ring svg{width:52px;height:52px}
+  .strip-wrap{margin:0 0 16px}
+  .strip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:11.5px;color:var(--muted)}
+  .strip-head .lbl{display:inline-flex;align-items:center;gap:8px}
+  .strip-key{display:inline-flex;align-items:center;gap:6px}
+  .strip-key .key{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:8px}
+  .strip-key .key.risk{background:var(--red-soft);border:1px solid #f2c4bf}
+  .strip-key .key.safe{background:#fbfdff;border:1px solid var(--line)}
+  .strip{gap:4px}
+  .day{flex:1 0 44px;padding:7px 4px;border-radius:9px}
+  .day .d{font-size:10px}
+  .day .n{font-size:15px;margin:2px 0}
+  .day .s{font-size:9.5px}
+  .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+  .br-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+  .br-card.all{background:var(--bg);border-style:dashed}
+  .br-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .br-name{font-size:13.5px;font-weight:600}
+  .br-pill{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--muted)}
+  .br-pill.bad{background:var(--red-soft);color:var(--red)}
+  .br-pill.good{background:var(--green-soft);color:var(--green)}
+  .br-nums{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:9px}
+  .br-nums b{font-size:15px;color:var(--ink);font-weight:700}
+  .br-bar{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:9px}
+  .br-bar i{display:block;height:100%;background:var(--red);border-radius:999px}
+  .br-card.good .br-bar i{background:var(--green)}
+  .br-item{font-size:11.5px;color:var(--muted)}
+  .props{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .p-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fff}
+  .p-card.pending{border-left:3px solid var(--teal)}
+  .p-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .p-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px 3px 7px;border-radius:999px;background:var(--bg);color:var(--muted);text-transform:capitalize}
+  .p-badge svg{width:13px;height:13px}
+  .p-badge.transfer{background:var(--green-soft);color:var(--green)}
+  .p-badge.purchase{background:var(--teal-soft);color:#0b6b6d}
+  .p-badge.cut{background:var(--amber-soft);color:#7a5312}
+  .p-badge.alert{background:var(--red-soft);color:var(--red)}
+  .p-branch{font-size:11.5px;color:var(--muted)}
+  .p-money{margin-left:auto;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .p-line{font-size:13px;line-height:1.6;margin-bottom:8px}
+  .p-id{font-size:10.5px;color:var(--muted);word-break:break-all}
+  .p-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .p-actions select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;font-family:inherit;background:#fff;color:var(--ink);flex:1 1 150px;min-width:0}
+  .empty{font-size:12px;color:var(--muted);padding:6px 0}
+  @media(max-width:560px){
+    main{padding:16px 12px 60px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{padding:13px 14px}
+    .kpi .val{font-size:25px}
+    .kpi .hint{font-size:11px}
+    .today-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi-body .val{font-size:26px}
+    .ring,.ring svg{width:42px;height:42px}
+    .day{flex:1 0 34px;padding:6px 2px}
+    .day .d{font-size:9px}
+    .day .n{font-size:13px}
+    .day .s{display:none}
+    .props{grid-template-columns:1fr}
+    .card{padding:15px}
+    header{padding:13px 14px;gap:10px}
+    #pending th:nth-child(4),#pending td:nth-child(4),#pending th:nth-child(5),#pending td:nth-child(5),#pending th:nth-child(6),#pending td:nth-child(6){display:none}
+    #plan th:nth-child(2),#plan td:nth-child(2),#plan th:nth-child(4),#plan td:nth-child(4){display:none}
+  }
   .hidden{display:none}
 </style>
 </head>
@@ -122,14 +206,34 @@ export function renderDashboard(): string {
 </header>
 <main>
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Scheduled sessions (14 days)</div><div class="val" id="k1">-</div><div class="hint" id="k1h"></div></div>
-    <div class="kpi bad"><div class="lbl">Sessions at risk</div><div class="val" id="k2">-</div><div class="hint" id="k2h"></div></div>
-    <div class="kpi warn"><div class="lbl">First risk date</div><div class="val" id="k3" style="font-size:22px">-</div><div class="hint" id="k3h"></div></div>
-    <div class="kpi"><div class="lbl">Data confidence</div><div class="val" id="k4" style="font-size:22px">-</div><div class="hint" id="k4h"></div></div>
+    <div class="kpi">
+      <div class="kpi-head"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="lbl">Scheduled sessions</span></div>
+      <div class="kpi-body"><div class="val" id="k1">-</div><span class="ring" id="r1"></span></div>
+      <div class="hint" id="k1h"></div>
+    </div>
+    <div class="kpi bad">
+      <div class="kpi-head"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20H2L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="lbl">Sessions at risk</span></div>
+      <div class="kpi-body"><div class="val" id="k2">-</div><span class="ring" id="r2"></span></div>
+      <div class="hint" id="k2h"></div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-head"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="lbl">First risk date</span></div>
+      <div class="kpi-body"><div class="val" id="k3">-</div><span class="ring" id="r3"></span></div>
+      <div class="hint" id="k3h"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.5 6v6.2c0 4.3-3.1 7.3-7.5 8.6-4.4-1.3-7.5-4.3-7.5-8.6V6L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12.1 2.2 2.2 4.2-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">Data confidence</span></div>
+      <div class="kpi-body"><div class="val" id="k4">-</div><span class="ring" id="r4"></span></div>
+      <div class="hint" id="k4h"></div>
+    </div>
   </div>
 
   <div class="card" id="todayCard">
     <h2>Today - automatic check <span class="tag" id="autoSchedule">...</span></h2>
+    <div class="strip-wrap">
+      <div class="strip-head"><span class="lbl">14 days ahead <span class="tag" id="horizon"></span></span><span class="strip-key"><i class="key risk"></i>risk<i class="key safe"></i>clear</span></div>
+      <div class="strip" id="strip"></div>
+    </div>
     <div class="today-grid">
       <div class="f"><div class="k">Last run</div><div class="v" id="autoWhen">Not run yet</div></div>
       <div class="f"><div class="k">How it ran</div><div class="v" id="autoTrigger">-</div></div>
@@ -139,33 +243,67 @@ export function renderDashboard(): string {
     <div class="auto-line" id="autoSummary" dir="ltr">Not run yet.</div>
     <div class="auto-actions">
       <button class="run" id="autoRunBtn">Run the automatic check now</button>
-      <span class="auto-hint">No question to the agent: the engine reads the session schedule and the stock and computes on its own. What comes out is a proposal, and nothing is approved without a pharmacist.</span>
+      <span class="auto-hint">The engine computes on its own; nothing is approved without a pharmacist.</span>
     </div>
-    <h2 style="margin-top:18px">The center, branch by branch</h2>
-    <table id="branches">
-      <thead><tr><th>Branch</th><th>Sessions</th><th>At risk</th><th>First risk</th><th>Limiting item</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div class="note">Each branch is projected on its own shelf. Stock at one branch is not silently used for sessions at another, which is how a shortage at the smaller branch shows up at all.</div>
-    <h2 style="margin-top:18px">What the agent proposes <span class="tag" id="planCount">0</span></h2>
-    <table id="plan">
-      <thead><tr><th>Action</th><th>Branch</th><th>Decision</th><th>Money</th><th>Proposal</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div class="note">The order is the point: stock another branch holds above its own need first, then a purchase for what is left, then a cut for stock nobody needs, and an alert when nothing can be done. The run approves none of it.</div>
-    <h2 style="margin-top:18px">Proposals waiting for approval <span class="tag" id="pendingCount">0</span></h2>
-    <table id="pending">
-      <thead><tr><th>Proposal</th><th>Item</th><th>Quantity</th><th>Supplier</th><th>Delivery</th><th>Prepared by</th><th>Status</th><th>Approval</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div class="auto-actions" style="margin-top:12px">
-      <label for="autoRole" style="margin:0">Who approves?</label>
-      <select id="autoRole">
-        <option value="pharmacist">Pharmacist (authorized)</option>
-        <option value="inventory_clerk">Inventory clerk (not authorized)</option>
-      </select>
-    </div>
+  </div>
+
+  <div class="card" id="planCard">
+    <h2>What the agent proposes <span class="tag" id="planCount">0</span><details class="q"><summary>?</summary><p>Stock another branch holds above its own need first, then a purchase for what is left, then a cut for stock nobody needs, and an alert when nothing can be done. The run approves none of it.</p></details></h2>
+    <div class="branches" id="branches"></div>
+    <div class="props" id="plan"></div>
+  </div>
+
+  <div class="card" id="approveCard">
+    <h2>Proposals waiting for approval <span class="tag" id="pendingCount">0</span></h2>
+    <div class="props" id="pending"></div>
     <div class="msg" id="autoMsg"></div>
+  </div>
+
+  <details class="card" id="moreCard">
+    <summary><span class="dt">Details</span><span class="tag">patients, stock, waste, emails, audit</span></summary>
+
+    <div id="patientsCard">
+      <h2>Patients and what each session uses <span class="tag" id="patientTag">-</span><details class="q"><summary>?</summary><p>The need is the sum over the scheduled sessions of each patient's own prescription, not a flat number per session. A standard session uses 1 dialyzer, 1 bloodline, 1 bicarbonate cartridge, 2 fistula needles, 4 pairs of gloves and 0.05 L of disinfectant; the last column shows only the patients whose prescription differs.</p></details></h2>
+      <div class="tw"><table id="patients"><thead><tr><th>Patient</th><th>Dialyzer</th><th>Dialysate</th><th>Sessions</th><th>Per session</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="cols" style="margin-top:18px">
+      <div>
+        <h2>Current stock <span class="tag">from physical batches</span></h2>
+        <div class="tw"><table id="stock"><thead><tr><th>Item</th><th>On hand</th><th>Needed (14 days)</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <h2>To purchase <span class="tag">computed by the engine</span></h2>
+        <div class="tw"><table id="req"><tbody></tbody></table></div>
+        <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Suppliers for this item</h2>
+        <div class="tw"><table id="sup"><thead><tr><th>Supplier</th><th>Unit price</th><th>Earliest delivery</th><th>Can meet the date</th></tr></thead><tbody></tbody></table></div>
+        <div class="note" id="supnote">Feasibility first, then price: a cheaper quote that arrives late is not an option.</div>
+      </div>
+    </div>
+
+    <div id="wasteCard" style="margin-top:18px">
+      <h2>Waste and frozen money <span class="tag">second leak - engine-computed</span></h2>
+      <div class="today-grid">
+        <div class="f"><div class="k">Stock on hand</div><div class="v" id="w1">-</div><div class="k" id="w1h"></div></div>
+        <div class="f"><div class="k">Expiring before use</div><div class="v bad" id="w2">-</div><div class="k" id="w2h"></div></div>
+        <div class="f"><div class="k">Excess stock</div><div class="v warn" id="w3">-</div><div class="k" id="w3h"></div></div>
+        <div class="f"><div class="k">Sitting still</div><div class="v warn" id="w4">-</div><div class="k" id="w4h"></div></div>
+      </div>
+      <div class="cols">
+        <div>
+          <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:4px 0 8px">Expires before it is used</h2>
+          <div class="tw"><table id="wasteExp"><thead><tr><th>Item</th><th>Batch</th><th>Qty</th><th>Expires</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div>
+          <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:4px 0 8px">Excess: above what the sessions need</h2>
+          <div class="tw"><table id="wasteExcess"><thead><tr><th>Item</th><th>On hand</th><th>Needed</th><th>Excess</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Sitting still: old stock the next 14 days will not use</h2>
+      <div class="tw"><table id="wasteStag"><thead><tr><th>Item</th><th>Batch</th><th>Qty</th><th>Received</th><th>Days on shelf</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+      <div class="note" id="wasteNote">The engine values every batch at the reference prices in the item master. This is the price of the stock, not a saving and not a loss booked anywhere.</div>
+    </div>
+
     <h2 style="margin-top:18px">Email to the pharmacist <span class="tag" id="mailTag">-</span></h2>
     <div class="mail" id="mailBox">
       <div class="mail-head" id="mailHead"></div>
@@ -180,99 +318,50 @@ export function renderDashboard(): string {
       </div>
       <div class="note" id="branchMailNote"></div>
     </div>
+
     <h2 style="margin-top:18px">Recent audit events <span class="tag">automatic is tagged</span></h2>
-    <table id="autoAudit">
+    <div class="tw"><table id="autoAudit">
       <thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Status</th><th></th></tr></thead>
       <tbody></tbody>
-    </table>
-    <div class="note">The automatic check runs inside the app itself. The run button does exactly what the scheduled check does, so you can watch it in a demo without waiting.</div>
-  </div>
+    </table></div>
+    <div class="note">The run button does exactly what the scheduled check does.</div>
 
-  <div class="card">
-    <h2>Session timeline <span class="tag" id="horizon"></span></h2>
-    <div class="strip" id="strip"></div>
-    <div class="note">Each box is one day. The large number is the sessions scheduled that day; red means sessions at risk.</div>
-  </div>
-
-  <div class="card" id="patientsCard">
-    <h2>Patients and what each session uses <span class="tag" id="patientTag">-</span></h2>
-    <div class="note" id="patientNote">The need is the sum over the scheduled sessions of each patient's own prescription, not a flat number per session. A standard session uses 1 dialyzer, 1 bloodline, 1 bicarbonate cartridge, 2 fistula needles, 4 pairs of gloves and 0.05 L of disinfectant; the last column shows only the patients whose prescription differs.</div>
-    <table id="patients"><thead><tr><th>Patient</th><th>Dialyzer</th><th>Dialysate</th><th>Sessions</th><th>Per session</th></tr></thead><tbody></tbody></table>
-  </div>
-
-  <div class="cols">
-    <div class="card">
-      <h2>Current stock <span class="tag">from physical batches</span></h2>
-      <table id="stock"><thead><tr><th>Item</th><th>On hand</th><th>Needed (14 days)</th></tr></thead><tbody></tbody></table>
-    </div>
-    <div class="card">
-      <h2>To purchase <span class="tag">computed by the engine</span></h2>
-      <table id="req"><tbody></tbody></table>
-      <div class="note" id="reqnote"></div>
-      <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Suppliers for this item</h2>
-      <table id="sup"><thead><tr><th>Supplier</th><th>Unit price</th><th>Earliest delivery</th><th>Can meet the date</th></tr></thead><tbody></tbody></table>
-      <div class="note" id="supnote">The engine ranks by whether the supplier can deliver before the first session at risk, then by price. A cheaper quote that arrives late is not an option.</div>
-    </div>
-  </div>
-
-  <div class="card" id="wasteCard">
-    <h2>Waste and frozen money <span class="tag">second leak - engine-computed</span></h2>
-    <div class="today-grid">
-      <div class="f"><div class="k">Stock on hand</div><div class="v" id="w1">-</div><div class="k" id="w1h"></div></div>
-      <div class="f"><div class="k">Expiring before use</div><div class="v bad" id="w2">-</div><div class="k" id="w2h"></div></div>
-      <div class="f"><div class="k">Excess stock</div><div class="v warn" id="w3">-</div><div class="k" id="w3h"></div></div>
-      <div class="f"><div class="k">Sitting still</div><div class="v warn" id="w4">-</div><div class="k" id="w4h"></div></div>
-    </div>
-    <div class="cols">
-      <div>
-        <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:4px 0 8px">Expires before it is used</h2>
-        <table id="wasteExp"><thead><tr><th>Item</th><th>Batch</th><th>Qty</th><th>Expires</th><th>Value</th></tr></thead><tbody></tbody></table>
+    <div id="agentCard" style="margin-top:18px">
+      <h2>Agent <span class="tag" id="agenttag">Not run yet</span></h2>
+      <div id="steps"></div>
+      <div id="answerWrap" class="hidden">
+        <h2 style="margin-top:14px">Answer</h2>
+        <div class="answer" id="answer" dir="auto"></div>
       </div>
-      <div>
-        <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:4px 0 8px">Excess: above what the sessions need</h2>
-        <table id="wasteExcess"><thead><tr><th>Item</th><th>On hand</th><th>Needed</th><th>Excess</th><th>Value</th><th></th></tr></thead><tbody></tbody></table>
+      <div id="agentErr" class="err"></div>
+    </div>
+
+    <div class="hidden" id="propCard" style="margin-top:18px">
+      <h2>Proposal and approval <span class="tag">human decision required</span></h2>
+      <div class="prop" id="propFields"></div>
+      <div class="bar">
+        <span>Risk before: <b id="before">-</b></span>
+        <div class="track"><div class="fill" id="fill" style="width:100%"></div></div>
+        <span>After: <b class="after" id="after">-</b></span>
       </div>
-    </div>
-    <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Sitting still: old stock the next 14 days will not use</h2>
-    <table id="wasteStag"><thead><tr><th>Item</th><th>Batch</th><th>Qty</th><th>Received</th><th>Days on shelf</th><th>Value</th></tr></thead><tbody></tbody></table>
-    <div class="note" id="wasteNote">The engine values every batch at the reference prices in the item master. This is the price of the stock, not a saving and not a loss booked anywhere.</div>
-  </div>
-
-  <div class="card">
-    <h2>Agent <span class="tag" id="agenttag">Not run yet</span></h2>
-    <div id="steps"></div>
-    <div id="answerWrap" class="hidden">
-      <h2 style="margin-top:14px">Answer</h2>
-      <div class="answer" id="answer" dir="auto"></div>
-    </div>
-    <div id="agentErr" class="err"></div>
-  </div>
-
-  <div class="card hidden" id="propCard">
-    <h2>Proposal and approval <span class="tag">human decision required</span></h2>
-    <div class="prop" id="propFields"></div>
-    <div class="bar">
-      <span>Risk before: <b id="before">-</b></span>
-      <div class="track"><div class="fill" id="fill" style="width:100%"></div></div>
-      <span>After: <b class="after" id="after">-</b></span>
-    </div>
-    <div class="gate" id="gate">
-      <div class="row">
-        <div>
-          <label for="role">Who approves?</label>
-          <select id="role">
-            <option value="inventory_clerk">Inventory clerk (not authorized)</option>
-            <option value="pharmacist">Pharmacist (authorized)</option>
-          </select>
+      <div class="gate" id="gate">
+        <div class="row">
+          <div>
+            <label for="role">Who approves?</label>
+            <select id="role">
+              <option value="inventory_clerk">Inventory clerk (not authorized)</option>
+              <option value="pharmacist">Pharmacist (authorized)</option>
+            </select>
+          </div>
+          <button class="run" id="approve">Approve proposal</button>
+          <button class="ghost" id="reject">Reject</button>
         </div>
-        <button class="run" id="approve">Approve proposal</button>
-        <button class="ghost" id="reject">Reject</button>
+        <div class="msg" id="gateMsg"></div>
       </div>
-      <div class="msg" id="gateMsg"></div>
+      <h2 style="margin-top:18px">Audit trail</h2>
+      <div class="tw"><table id="audit"><thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Status</th></tr></thead><tbody></tbody></table></div>
     </div>
-    <h2 style="margin-top:18px">Audit trail</h2>
-    <table id="audit"><thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Status</th></tr></thead><tbody></tbody></table>
-  </div>
+  </details>
 </main>
 <script>
 var state = null;
@@ -291,6 +380,19 @@ function money(n, cur){
     if(left > 1 && (left - 1) % 3 === 0 && str.charAt(i) !== '-') out += ',';
   }
   return out + ' ' + (cur || 'EGP');
+}
+var RING_C = 2 * Math.PI * 18;
+function ring(id, pct, colour){
+  var node = document.getElementById(id);
+  if(!node){ return; }
+  var p = Math.max(0, Math.min(1, Number(pct) || 0));
+  var off = RING_C * (1 - p);
+  node.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true">'
+    + '<circle cx="22" cy="22" r="18" fill="none" stroke="#e6ecf2" stroke-width="5"></circle>'
+    + '<circle cx="22" cy="22" r="18" fill="none" stroke="' + colour + '" stroke-width="5" stroke-linecap="round"'
+    + ' stroke-dasharray="' + RING_C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"'
+    + ' transform="rotate(-90 22 22)"></circle>'
+    + '</svg>';
 }
 function fmtDate(d){
   var p = String(d).split('-');
@@ -360,6 +462,24 @@ function loadState(){
         + '</div>';
     }
     el('strip').innerHTML = strip;
+
+    // Each KPI ring encodes something this same payload already says, so the
+    // glance is real: operating days, the at-risk share of scheduled sessions,
+    // how much of the horizon is clear before the first risk, and the level.
+    var opDays = 0;
+    var firstRisk = -1;
+    for(var d0=0;d0<d.days.length;d0++){
+      if(d.days[d0].operating){ opDays++; }
+      if(firstRisk < 0 && d.days[d0].atRisk > 0){ firstRisk = d0; }
+    }
+    var totalDays = d.days.length || 1;
+    var pctRisk = d.kpis.totalScheduled > 0 ? (d.kpis.totalAtRisk / d.kpis.totalScheduled) : 0;
+    var pctClear = firstRisk < 0 ? 1 : (firstRisk / totalDays);
+    var pctConf = d.confidence.level === 'high' ? 1 : (d.confidence.level === 'medium' ? 0.62 : 0.3);
+    ring('r1', opDays / totalDays, '#0f8b8d');
+    ring('r2', pctRisk, '#c0392b');
+    ring('r3', pctClear, '#b7791f');
+    ring('r4', pctConf, d.confidence.level === 'high' ? '#1f7a4d' : (d.confidence.level === 'medium' ? '#b7791f' : '#c0392b'));
 
     var srows = '';
     for(var j=0;j<d.items.length;j++){
@@ -568,65 +688,78 @@ function renderAutomation(d){
   renderMail(d);
 
   var branches = (run && run.found && run.found.branches) || [];
-  var brows = '';
+  var blocks = '';
   for(var k=0;k<branches.length;k++){
     var br = branches[k];
-    brows += '<tr>'
-      + '<td>' + esc(br.branchName) + '</td>'
-      + '<td class="num">' + br.sessionsScheduled + '</td>'
-      + '<td class="num ' + (br.atRisk > 0 ? 'bad' : 'good') + '">' + br.atRisk + '</td>'
-      + '<td class="small">' + (br.firstRiskDate ? br.firstRiskDate : '-') + '</td>'
-      + '<td class="small">' + (br.limitingItemName ? esc(br.limitingItemName) : '-') + '</td>'
-      + '</tr>';
+    var tone = br.atRisk > 0 ? 'bad' : 'good';
+    var share = br.sessionsScheduled > 0 ? Math.round((br.atRisk / br.sessionsScheduled) * 100) : 0;
+    blocks += '<div class="br-card ' + tone + '">'
+      + '<div class="br-top"><span class="br-name">' + esc(br.branchName) + '</span>'
+      + '<span class="br-pill ' + tone + '">' + br.atRisk + ' at risk</span></div>'
+      + '<div class="br-nums"><span><b>' + br.sessionsScheduled + '</b> sessions</span>'
+      + '<span><b>' + (br.firstRiskDate ? fmtDate(br.firstRiskDate) : '-') + '</b> first risk</span></div>'
+      + '<div class="br-bar"><i style="width:' + share + '%"></i></div>'
+      + '<div class="br-item">' + (br.limitingItemName ? esc(br.limitingItemName) + ' is the limit' : 'nothing limiting') + '</div>'
+      + '</div>';
   }
   if(branches.length){
-    brows += '<tr><td><strong>All branches</strong></td><td class="num"><strong>' + run.found.totalScheduled + '</strong></td>'
-      + '<td class="num ' + (run.found.totalAtRisk > 0 ? 'bad' : 'good') + '"><strong>' + run.found.totalAtRisk + '</strong></td>'
-      + '<td class="small">' + (run.found.firstRiskDate || '-') + '</td><td class="small">-</td></tr>';
+    var allShare = run.found.totalScheduled > 0 ? Math.round((run.found.totalAtRisk / run.found.totalScheduled) * 100) : 0;
+    blocks += '<div class="br-card all">'
+      + '<div class="br-top"><span class="br-name">All branches</span>'
+      + '<span class="br-pill ' + (run.found.totalAtRisk > 0 ? 'bad' : 'good') + '">' + run.found.totalAtRisk + ' at risk</span></div>'
+      + '<div class="br-nums"><span><b>' + run.found.totalScheduled + '</b> sessions</span>'
+      + '<span><b>' + (run.found.firstRiskDate ? fmtDate(run.found.firstRiskDate) : '-') + '</b> first risk</span></div>'
+      + '<div class="br-bar"><i style="width:' + allShare + '%"></i></div>'
+      + '<div class="br-item">' + (run.found.totalAtRisk > 0 ? 'a decision is waiting below' : 'no risk in the horizon') + '</div>'
+      + '</div>';
   }
-  el('branches').querySelector('tbody').innerHTML = brows || '<tr><td colspan="5" class="note">Not run yet.</td></tr>';
+  el('branches').innerHTML = blocks || '<div class="empty">Not run yet.</div>';
 
   var acts = (run && run.actions) || [];
   el('planCount').textContent = acts.length;
-  var prows = '';
+  var cards = '';
   for(var m=0;m<acts.length;m++){
     var a = acts[m];
-    var tag = a.kind === 'transfer' ? '<span class="badge ok">transfer</span>'
-      : a.kind === 'purchase' ? '<span class="badge">purchase</span>'
-      : a.kind === 'cut' ? '<span class="badge warn">cut</span>'
-      : '<span class="badge bad">alert</span>';
-    prows += '<tr>'
-      + '<td>' + tag + '</td>'
-      + '<td class="small">' + esc(a.branchName) + '</td>'
-      + '<td class="small">' + esc(a.headline) + '</td>'
-      + '<td class="num">' + (a.money ? a.money.toLocaleString('en-US') + ' ' + esc(a.currency) + (a.kind === 'transfer' ? ' not spent' : '') : '-') + '</td>'
-      + '<td class="small" dir="ltr">' + (a.proposalId ? esc(a.proposalId) : 'alert') + '</td>'
-      + '</tr>';
+    var kind = a.kind === 'transfer' ? 'transfer' : (a.kind === 'purchase' ? 'purchase' : (a.kind === 'cut' ? 'cut' : 'alert'));
+    cards += '<div class="p-card ' + kind + '">'
+      + '<div class="p-top"><span class="p-badge ' + kind + '">' + kindIcon(kind) + kind + '</span>'
+      + '<span class="p-branch">' + esc(a.branchName) + '</span>'
+      + '<span class="p-money">' + (a.money ? a.money.toLocaleString('en-US') + ' ' + esc(a.currency) + (a.kind === 'transfer' ? ' not spent' : '') : 'no money') + '</span></div>'
+      + '<div class="p-line">' + esc(a.headline) + '</div>'
+      + '<div class="p-id" dir="ltr">' + (a.proposalId ? esc(a.proposalId) : 'alert - no proposal') + '</div>'
+      + '</div>';
   }
-  el('plan').querySelector('tbody').innerHTML = prows || '<tr><td colspan="5" class="note">Nothing to propose.</td></tr>';
+  el('plan').innerHTML = cards || '<div class="empty">Nothing to propose.</div>';
 
   var pend = d.pendingProposals || [];
   el('pendingCount').textContent = pend.length;
-  var rows = '';
+  var pcards = '';
   for(var i=0;i<pend.length;i++){
     var p = pend[i];
-    rows += '<tr>'
-      + '<td class="small">' + esc(p.proposalId)
-        + (p.kind === 'reduction' ? ' <span class="badge warn">cut</span>' : '')
-        + (p.kind === 'transfer' ? ' <span class="badge ok">transfer</span>' : '') + '</td>'
-      + '<td>' + esc(p.itemId) + '</td>'
-      + '<td class="num">' + p.quantity + '</td>'
-      + '<td>' + esc(p.supplierName) + '</td>'
-      + '<td>' + p.expectedDelivery + '</td>'
-      + '<td>' + (p.preparedBy === 'automation' ? '<span class="badge auto">Automatic</span>' : '<span class="badge">Agent</span>') + '</td>'
-      + '<td class="small">' + esc(p.status) + '</td>'
-      + '<td><button class="run mini" data-pid="' + esc(p.proposalId) + '">Approve</button></td>'
-      + '</tr>';
+    var kind2 = p.kind === 'reduction' ? 'cut' : (p.kind === 'transfer' ? 'transfer' : 'purchase');
+    pcards += '<div class="p-card pending ' + kind2 + '">'
+      + '<div class="p-top"><span class="p-badge ' + kind2 + '">' + kindIcon(kind2) + kind2 + '</span>'
+      + '<span class="p-branch">' + esc(p.supplierName || '-') + '</span>'
+      + '<span class="p-money">' + p.quantity + ' x ' + esc(p.itemId) + '</span></div>'
+      + '<div class="p-line">Deliver by ' + p.expectedDelivery + ' - prepared by '
+      + (p.preparedBy === 'automation' ? 'the automatic run' : 'the agent') + '</div>'
+      + '<div class="p-id" dir="ltr">' + esc(p.proposalId) + '</div>'
+      + '<div class="p-actions">'
+      + '<select class="role-pick" data-pid="' + esc(p.proposalId) + '">'
+      + '<option value="pharmacist">Pharmacist (authorized)</option>'
+      + '<option value="inventory_clerk">Inventory clerk (not authorized)</option>'
+      + '</select>'
+      + '<button class="run mini" data-pid="' + esc(p.proposalId) + '">Approve</button>'
+      + '</div>'
+      + '</div>';
   }
-  el('pending').querySelector('tbody').innerHTML = rows || '<tr><td colspan="8" class="note">No proposals waiting for approval.</td></tr>';
+  el('pending').innerHTML = pcards || '<div class="empty">No proposals waiting for approval.</div>';
   var btns = el('pending').querySelectorAll('button[data-pid]');
   for(var b=0;b<btns.length;b++){
-    btns[b].addEventListener('click', function(){ approveFromPanel(this.getAttribute('data-pid')); });
+    btns[b].addEventListener('click', function(){
+      var picker = this.parentNode.querySelector('.role-pick');
+      approveFromPanel(this.getAttribute('data-pid'), picker);
+    });
   }
 
   var audit = d.audit || [];
@@ -663,8 +796,15 @@ function loadAutomation(){
     .catch(function(e){ el('autoSummary').textContent = 'Could not read the automatic check state: ' + e.message; });
 }
 
-function approveFromPanel(proposalId){
-  var role = el('autoRole').value;
+function kindIcon(kind){
+  if(kind === 'transfer'){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  if(kind === 'purchase'){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2.2 10.2h9.6L20 8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></svg>'; }
+  if(kind === 'cut'){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 16 18 4M15.5 16 6 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'; }
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3L12 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 10v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+}
+
+function approveFromPanel(proposalId, picker){
+  var role = picker ? picker.value : 'pharmacist';
   var msg = el('autoMsg');
   return fetch('/api/approve', {
     method:'POST', headers:{'content-type':'application/json'},
@@ -807,32 +947,32 @@ function demoPropose(){
 var only = params.get('only');
 function applyOnly(){
   if(!only){ return; }
-  var main = document.querySelector('main');
   var kpis = document.querySelector('.kpis');
-  var cols = main.querySelector(':scope > .cols');
-  var cards = main.querySelectorAll(':scope > .card');
-  var prop = document.getElementById('propCard');
+  var all = document.querySelectorAll('main .card');
+  var more = document.getElementById('moreCard');
   var patientsCard = document.getElementById('patientsCard');
-  var autoCard = document.getElementById('todayCard');
   var wasteCard = document.getElementById('wasteCard');
+  var autoCard = document.getElementById('todayCard');
+  var planCard = document.getElementById('planCard');
+  var approveCard = document.getElementById('approveCard');
+  var prop = document.getElementById('propCard');
+  var cols = document.querySelector('.cols');
+  function show(n){ if(n){ n.style.display = ''; } }
   function hideAll(){
     kpis.style.display = 'none';
-    if(cols){ cols.style.display = 'none'; }
-    for(var i=0;i<cards.length;i++){ cards[i].style.display = 'none'; }
-    prop.style.display = 'none';
+    for(var i=0;i<all.length;i++){ all[i].style.display = 'none'; }
+    if(cols){ cols.style.display = ''; }
+    if(patientsCard){ patientsCard.style.display = ''; }
+    if(wasteCard){ wasteCard.style.display = ''; }
   }
-  if(only === 'risk'){
-    hideAll();
-    kpis.style.display = '';
-    autoCard.style.display = '';
-    cards[1].style.display = '';
-    wasteCard.style.display = '';
-  }
-  else if(only === 'patients'){ hideAll(); patientsCard.style.display = ''; }
-  else if(only === 'waste'){ hideAll(); wasteCard.style.display = ''; }
-  else if(only === 'auto'){ hideAll(); autoCard.style.display = ''; }
-  else if(only === 'req'){ hideAll(); kpis.style.display = ''; cols.style.display = ''; }
-  else if(only === 'prop'){ hideAll(); kpis.style.display = ''; prop.style.display = ''; }
+  if(only === 'risk'){ hideAll(); show(kpis); show(autoCard); show(planCard); show(approveCard); }
+  else if(only === 'patients'){ hideAll(); show(more); show(patientsCard); }
+  else if(only === 'waste'){ hideAll(); show(more); show(wasteCard); }
+  else if(only === 'auto'){ hideAll(); show(autoCard); }
+  else if(only === 'req'){ hideAll(); show(kpis); show(more); }
+  else if(only === 'prop'){ hideAll(); show(kpis); show(more); show(prop); }
+  var ds = document.querySelectorAll('details');
+  for(var j=0;j<ds.length;j++){ ds[j].open = true; }
 }
 
 var wantedScenario = params.get('scenario');
