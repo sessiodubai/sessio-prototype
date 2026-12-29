@@ -773,21 +773,8 @@ function renderAutomation(d){
       + '</div>';
   }
   el('pending').innerHTML = pcards || '<div class="empty">No proposals waiting for approval.</div>';
-  var btns = el('pending').querySelectorAll('button[data-pid]');
-  for(var b=0;b<btns.length;b++){
-    btns[b].addEventListener('click', function(){
-      var picker = this.parentNode.querySelector('.role-pick');
-      approveFromPanel(this.getAttribute('data-pid'), picker);
-    });
-  }
-  // The panel is repainted on every poll, so remember the role someone picked:
-  // after a refusal the same person should still see the role they chose.
-  var picks = el('pending').querySelectorAll('.role-pick');
-  for(var pk=0;pk<picks.length;pk++){
-    picks[pk].addEventListener('change', function(){
-      roleChoice[this.getAttribute('data-pid')] = this.value;
-    });
-  }
+  // The panel is repainted on every poll, so the handlers live on the container
+  // instead of on each card: a click that straddles a repaint still lands once.
 
   var audit = d.audit || [];
   var arows = '';
@@ -844,6 +831,21 @@ function approveFromPanel(proposalId, picker){
       return loadAutomation();
     });
 }
+
+// One listener for the proposal cards, so a repaint cannot orphan a click
+// half-way through it. Remember the role someone picked: after a refusal the
+// same person should still see the role they chose.
+el('pending').addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('button[data-pid]') : null;
+  if(!b){ return; }
+  var picker = b.parentNode.querySelector('.role-pick');
+  approveFromPanel(b.getAttribute('data-pid'), picker);
+});
+el('pending').addEventListener('change', function(ev){
+  var s = ev.target && ev.target.closest ? ev.target.closest('.role-pick') : null;
+  if(!s){ return; }
+  roleChoice[s.getAttribute('data-pid')] = s.value;
+});
 
 el('autoRunBtn').addEventListener('click', function(){
   var btn = el('autoRunBtn');
