@@ -172,7 +172,8 @@ export function renderDashboard(): string {
     .today-grid{grid-template-columns:1fr 1fr;gap:10px}
     .kpi-body .val{font-size:26px}
     .ring,.ring svg{width:42px;height:42px}
-    .day{flex:1 0 34px;padding:6px 2px}
+    .strip{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;gap:4px}
+    .day{flex:none;padding:6px 2px}
     .day .d{font-size:9px}
     .day .n{font-size:13px}
     .day .s{display:none}
