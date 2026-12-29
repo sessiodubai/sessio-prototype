@@ -235,6 +235,26 @@ const server = createServer(async (req, res) => {
           horizonStart: sim.horizonStart,
           horizonEnd: sim.horizonEnd,
         },
+        // The branch blocks read from the same projection as the KPI row, so an
+        // approved transfer or purchase shows up there too.
+        branchRisk: ds.branches.map((b) => {
+          const bs = simulate(ds, { branchId: b.branchId });
+          const limitId = Object.keys(bs.atRiskByItem)[0];
+          const limitItem = limitId ? ds.items.find((i) => i.itemId === limitId) : undefined;
+          return {
+            branchId: b.branchId,
+            branchName: b.name,
+            atRisk: bs.totalAtRisk,
+            sessionsScheduled: bs.totalScheduled,
+            firstRiskDate: bs.firstRiskDate,
+            limitingItemName: limitItem ? limitItem.name : null,
+          };
+        }),
+        branchTotals: {
+          totalAtRisk: sim.totalAtRisk,
+          totalScheduled: sim.totalScheduled,
+          firstRiskDate: sim.firstRiskDate,
+        },
         days: sim.days,
         atRiskByItem: sim.atRiskByItem,
         confidence: sim.confidence,

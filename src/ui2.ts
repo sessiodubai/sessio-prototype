@@ -470,6 +470,12 @@ function loadState(){
     if(k2card){ k2card.className = 'kpi ' + (d.kpis.totalAtRisk > 0 ? 'bad' : 'good'); }
     var k3card = el('k3').closest ? el('k3').closest('.kpi') : null;
     if(k3card){ k3card.className = 'kpi ' + (d.kpis.firstRiskDate ? 'warn' : 'good'); }
+    if(d.branchRisk){
+      liveBranchRisk = { branches: d.branchRisk, totalAtRisk: d.kpis.totalAtRisk,
+                         totalScheduled: d.kpis.totalScheduled, firstRiskDate: d.kpis.firstRiskDate };
+      var bb = branchBlocksHtml(liveBranchRisk);
+      if(bb){ el('branches').innerHTML = bb; }
+    }
     el('k4').textContent = d.confidence.level === 'high' ? 'High' : (d.confidence.level === 'medium' ? 'Medium' : 'Low');
     el('k4h').textContent = d.confidence.reasons && d.confidence.reasons.length ? d.confidence.reasons[0] : '';
     el('horizon').textContent = d.kpis.horizonStart + ' → ' + d.kpis.horizonEnd;
@@ -695,6 +701,40 @@ function renderMail(d){
   el('mailNote').textContent = e.detail;
 }
 
+/** The branch blocks, built from whatever projection the caller hands in. */
+function branchBlocksHtml(found){
+  if(!found){ return ''; }
+  var branches = found.branches || [];
+  var blocks = '';
+  for(var k=0;k<branches.length;k++){
+    var br = branches[k];
+    var tone = br.atRisk > 0 ? 'bad' : 'good';
+    var share = br.sessionsScheduled > 0 ? Math.round((br.atRisk / br.sessionsScheduled) * 100) : 0;
+    blocks += '<div class="br-card ' + tone + '">'
+      + '<div class="br-top"><span class="br-name">' + esc(br.branchName) + '</span>'
+      + '<span class="br-pill ' + tone + '">' + br.atRisk + ' at risk</span></div>'
+      + '<div class="br-nums"><span><b>' + br.sessionsScheduled + '</b> sessions</span>'
+      + '<span><b>' + (br.firstRiskDate ? fmtDate(br.firstRiskDate) : '-') + '</b> first risk</span></div>'
+      + '<div class="br-bar"><i style="width:' + share + '%"></i></div>'
+      + '<div class="br-item">' + (br.limitingItemName ? esc(br.limitingItemName) + ' is the limit' : 'nothing limiting') + '</div>'
+      + '</div>';
+  }
+  if(branches.length){
+    var allShare = found.totalScheduled > 0 ? Math.round((found.totalAtRisk / found.totalScheduled) * 100) : 0;
+    blocks += '<div class="br-card all">'
+      + '<div class="br-top"><span class="br-name">All branches</span>'
+      + '<span class="br-pill ' + (found.totalAtRisk > 0 ? 'bad' : 'good') + '">' + found.totalAtRisk + ' at risk</span></div>'
+      + '<div class="br-nums"><span><b>' + found.totalScheduled + '</b> sessions</span>'
+      + '<span><b>' + (found.firstRiskDate ? fmtDate(found.firstRiskDate) : '-') + '</b> first risk</span></div>'
+      + '<div class="br-bar"><i style="width:' + allShare + '%"></i></div>'
+      + '<div class="br-item">' + (found.totalAtRisk > 0 ? 'a decision is waiting below' : 'no risk in the horizon') + '</div>'
+      + '</div>';
+  }
+  return blocks;
+}
+
+var liveBranchRisk = null;
+
 function renderAutomation(d){
   var sched = d.schedule || {};
   el('autoSchedule').textContent = sched.mode === 'off' ? 'Stopped' : (sched.detail || '-');
@@ -730,33 +770,10 @@ function renderAutomation(d){
 
   renderMail(d);
 
-  var branches = (run && run.found && run.found.branches) || [];
-  var blocks = '';
-  for(var k=0;k<branches.length;k++){
-    var br = branches[k];
-    var tone = br.atRisk > 0 ? 'bad' : 'good';
-    var share = br.sessionsScheduled > 0 ? Math.round((br.atRisk / br.sessionsScheduled) * 100) : 0;
-    blocks += '<div class="br-card ' + tone + '">'
-      + '<div class="br-top"><span class="br-name">' + esc(br.branchName) + '</span>'
-      + '<span class="br-pill ' + tone + '">' + br.atRisk + ' at risk</span></div>'
-      + '<div class="br-nums"><span><b>' + br.sessionsScheduled + '</b> sessions</span>'
-      + '<span><b>' + (br.firstRiskDate ? fmtDate(br.firstRiskDate) : '-') + '</b> first risk</span></div>'
-      + '<div class="br-bar"><i style="width:' + share + '%"></i></div>'
-      + '<div class="br-item">' + (br.limitingItemName ? esc(br.limitingItemName) + ' is the limit' : 'nothing limiting') + '</div>'
-      + '</div>';
-  }
-  if(branches.length){
-    var allShare = run.found.totalScheduled > 0 ? Math.round((run.found.totalAtRisk / run.found.totalScheduled) * 100) : 0;
-    blocks += '<div class="br-card all">'
-      + '<div class="br-top"><span class="br-name">All branches</span>'
-      + '<span class="br-pill ' + (run.found.totalAtRisk > 0 ? 'bad' : 'good') + '">' + run.found.totalAtRisk + ' at risk</span></div>'
-      + '<div class="br-nums"><span><b>' + run.found.totalScheduled + '</b> sessions</span>'
-      + '<span><b>' + (run.found.firstRiskDate ? fmtDate(run.found.firstRiskDate) : '-') + '</b> first risk</span></div>'
-      + '<div class="br-bar"><i style="width:' + allShare + '%"></i></div>'
-      + '<div class="br-item">' + (run.found.totalAtRisk > 0 ? 'a decision is waiting below' : 'no risk in the horizon') + '</div>'
-      + '</div>';
-  }
-  el('branches').innerHTML = blocks || '<div class="empty">Not run yet.</div>';
+  // The blocks follow the live projection when the page has one, so an approved
+  // decision is visible here as well as in the KPI row.
+  var found = liveBranchRisk || (run && run.found) || null;
+  el('branches').innerHTML = branchBlocksHtml(found) || '<div class="empty">Not run yet.</div>';
 
   var acts = (run && run.actions) || [];
   el('planCount').textContent = acts.length;
