@@ -1,0 +1,28 @@
+{
+  "name": "sessio-agent",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Sessio - deterministic supply engine + bounded Gemini agent (competition prototype)",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "agent": "tsx src/index.ts",
+    "test": "tsx --test tests/engine.test.ts tests/waste.test.ts tests/automation.test.ts tests/mailer.test.ts tests/transfer.test.ts tests/patients.test.ts",
+    "typecheck": "tsc --noEmit",
+    "export:tools": "tsx src/exportTools.ts",
+    "agent:delay": "tsx src/index.ts --scenario delay",
+    "agent:stale": "tsx src/index.ts --scenario stale",
+    "serve": "tsx src/server.ts",
+    "check:firebase": "tsx src/checkFirebase.ts",
+    "prove:firestore": "tsx src/proveFirestore.ts",
+    "check": "tsx src/check.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "firebase-admin": "^14.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
