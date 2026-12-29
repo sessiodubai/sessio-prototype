@@ -276,6 +276,7 @@ export function renderDashboard(): string {
       <div>
         <h2>To purchase <span class="tag">computed by the engine</span></h2>
         <div class="tw"><table id="req"><tbody></tbody></table></div>
+        <div class="note" id="reqnote"></div>
         <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Suppliers for this item</h2>
         <div class="tw"><table id="sup"><thead><tr><th>Supplier</th><th>Unit price</th><th>Earliest delivery</th><th>Can meet the date</th></tr></thead><tbody></tbody></table></div>
         <div class="note" id="supnote">Feasibility first, then price: a cheaper quote that arrives late is not an option.</div>
