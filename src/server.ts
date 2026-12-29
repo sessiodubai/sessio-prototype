@@ -103,6 +103,26 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+  // Puts the demo back to the state a cold start produces: the initial scenario,
+  // a fresh store, and one automatic check preparing the proposals. Approves nothing.
+  if (req.method === 'POST' && url.pathname === '/api/demo/reset') {
+    try {
+      const wanted = String(url.searchParams.get('scenario') ?? '');
+      const scenario = (SCENARIOS.includes(wanted) ? wanted : bootScenario) as Scenario;
+      applyScenario(scenario, true);
+      const run = runAutomaticCheck('startup');
+      json(res, 200, {
+        run,
+        ...automationState(),
+        audit: store.audit,
+        proposals: store.proposals,
+      });
+    } catch (e) {
+      json(res, 500, { error: String((e as Error).message ?? e) });
+    }
+    return;
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/history') {
     try {
       const runs = await recentRuns(5);

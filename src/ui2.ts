@@ -197,6 +197,7 @@ export function renderDashboard(): string {
     </div>
   </div>
   <div class="spacer"></div>
+  <button class="ghost mini" id="resetBtn" title="Put the demo back to four proposals waiting">Reset demo</button>
   <select id="scenario">
     <option value="delay">Supplier delay (5 days)</option>
     <option value="newpatients">New patients from 14 Dec</option>
@@ -856,6 +857,23 @@ el('autoRunBtn').addEventListener('click', function(){
     })
     .catch(function(e){ msg.className = 'msg err'; msg.textContent = e.message; })
     .then(function(){ btn.disabled = false; btn.textContent = 'Run the automatic check now'; });
+});
+
+el('resetBtn').addEventListener('click', function(){
+  var btn = el('resetBtn');
+  var msg = el('autoMsg');
+  btn.disabled = true; btn.textContent = 'Resetting...';
+  fetch('/api/demo/reset?scenario=' + el('scenario').value, { method:'POST' })
+    .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }); })
+    .then(function(res){
+      if(!res.ok){ throw new Error(res.d.error || 'Could not reset the demo.'); }
+      msg.className = 'msg'; msg.textContent = '';
+      roleChoice = {};
+      renderAutomation(res.d);
+      return loadState();
+    })
+    .catch(function(e){ msg.className = 'msg err'; msg.textContent = e.message; })
+    .then(function(){ btn.disabled = false; btn.textContent = 'Reset demo'; });
 });
 
 el('scenario').addEventListener('change', function(){
