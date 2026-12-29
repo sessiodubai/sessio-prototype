@@ -470,6 +470,13 @@ function loadState(){
     if(k2card){ k2card.className = 'kpi ' + (d.kpis.totalAtRisk > 0 ? 'bad' : 'good'); }
     var k3card = el('k3').closest ? el('k3').closest('.kpi') : null;
     if(k3card){ k3card.className = 'kpi ' + (d.kpis.firstRiskDate ? 'warn' : 'good'); }
+    liveKpis = { totalAtRisk: d.kpis.totalAtRisk, totalScheduled: d.kpis.totalScheduled, firstRiskDate: d.kpis.firstRiskDate };
+    var rt = el('autoRisk');
+    if(rt){
+      rt.textContent = liveKpis.totalAtRisk + ' of ' + liveKpis.totalScheduled + ' · ' +
+        (liveKpis.firstRiskDate ? 'first risk ' + fmtDate(liveKpis.firstRiskDate) : 'no first risk');
+      rt.className = 'v ' + (liveKpis.totalAtRisk > 0 ? 'bad' : 'good');
+    }
     if(d.branchRisk){
       liveBranchRisk = { branches: d.branchRisk, totalAtRisk: d.kpis.totalAtRisk,
                          totalScheduled: d.kpis.totalScheduled, firstRiskDate: d.kpis.firstRiskDate };
@@ -734,6 +741,7 @@ function branchBlocksHtml(found){
 }
 
 var liveBranchRisk = null;
+var liveKpis = null;
 
 function renderAutomation(d){
   var sched = d.schedule || {};
@@ -744,9 +752,11 @@ function renderAutomation(d){
   el('autoWhen').textContent = run ? fmtReal(run.syntheticNow) + ' · simulated' : 'Not run yet';
   el('autoTrigger').textContent = run ? triggerLabel(run.trigger) : '-';
   var risk = el('autoRisk');
-  if(run){
-    risk.textContent = run.found.totalAtRisk + ' of ' + run.found.totalScheduled + (run.found.firstRiskDate ? ' · first risk ' + fmtDate(run.found.firstRiskDate) : '');
-    risk.className = 'v ' + (run.found.totalAtRisk > 0 ? 'bad' : 'good');
+  var riskNow = liveKpis || (run ? run.found : null);
+  if(riskNow){
+    risk.textContent = riskNow.totalAtRisk + ' of ' + riskNow.totalScheduled + ' · ' +
+      (riskNow.firstRiskDate ? 'first risk ' + fmtDate(riskNow.firstRiskDate) : 'no first risk');
+    risk.className = 'v ' + (riskNow.totalAtRisk > 0 ? 'bad' : 'good');
   }
   var out = el('autoOutcome');
   out.textContent = outcomeLabel(run);
@@ -756,7 +766,10 @@ function renderAutomation(d){
   if(run){
     if(run.outcome === 'proposal_prepared'){
       var count = (run.actions || []).length;
-      shortLine = count + (count === 1 ? ' action' : ' actions') + ' prepared. Waiting for approval.';
+      var waiting = Array.isArray(d.pendingProposals) ? d.pendingProposals.length : count;
+      if(waiting >= count){ shortLine = count + (count === 1 ? ' action' : ' actions') + ' prepared. Waiting for approval.'; }
+      else if(waiting > 0){ shortLine = count + (count === 1 ? ' action' : ' actions') + ' prepared. ' + waiting + ' still waiting for approval.'; }
+      else { shortLine = count + (count === 1 ? ' action' : ' actions') + ' prepared. All approved.'; }
     } else if(run.outcome === 'no_risk'){
       shortLine = 'No sessions at risk. Nothing to approve.';
     } else if(run.outcome === 'escalated'){
