@@ -132,6 +132,7 @@ export function renderDashboard(): string {
   .day .d{font-size:10px}
   .day .n{font-size:15px;margin:2px 0}
   .day .s{font-size:9.5px}
+  .day .s-m{display:none}
   .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
   .br-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
   .br-card.all{background:var(--bg);border-style:dashed}
@@ -170,13 +171,18 @@ export function renderDashboard(): string {
     .kpi .val{font-size:25px}
     .kpi .hint{font-size:11px}
     .today-grid{grid-template-columns:1fr 1fr;gap:10px}
-    .kpi-body .val{font-size:26px}
-    .ring,.ring svg{width:42px;height:42px}
+    .kpi-body{gap:6px}
+    .kpi-body .val{font-size:22px;white-space:nowrap}
+    .ring,.ring svg{width:36px;height:36px}
     .strip{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;gap:4px}
     .day{flex:none;padding:6px 2px}
     .day .d{font-size:9px}
-    .day .n{font-size:13px}
-    .day .s{display:none}
+    .day .n{font-size:13px;margin:1px 0}
+    .day .s{display:block;font-size:8px;line-height:1.25}
+    .strip-head{flex-wrap:wrap;row-gap:6px;font-size:10.5px}
+    .strip-head .lbl{flex-wrap:wrap;gap:6px}
+    .day .s-d{display:none}
+    .day .s-m{display:inline}
     .props{grid-template-columns:1fr}
     .card{padding:15px}
     header{padding:13px 14px;gap:10px}
@@ -462,7 +468,10 @@ function loadState(){
       strip += '<div class="' + cls + '">'
         + '<div class="d">' + fmtDate(day.date) + '</div>'
         + '<div class="n">' + day.scheduled + '</div>'
-        + '<div class="s">' + (day.atRisk > 0 ? ('risk ' + day.atRisk) : (day.operating ? 'safe' : 'closed')) + '</div>'
+        + '<div class="s">'
+        + '<span class="s-d">' + (day.atRisk > 0 ? ('risk ' + day.atRisk) : (day.operating ? 'safe' : 'closed')) + '</span>'
+        + '<span class="s-m">' + (day.atRisk > 0 ? (day.atRisk + ' at risk') : (day.operating ? 'safe' : 'closed')) + '</span>'
+        + '</div>'
         + '</div>';
     }
     el('strip').innerHTML = strip;
