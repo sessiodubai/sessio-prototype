@@ -126,8 +126,8 @@ class Store {
     if (!proposal) return { ok: false, message: 'Proposal not found.' };
     if (!APPROVER_ROLES.includes(actor.role)) {
       this.log(actor.userId, actor.role, 'approval_denied', proposalId, proposal.status, proposal.status,
-        'Role ' + actor.role + ' is not authorised to approve purchase orders.');
-      return { ok: false, message: 'Denied: role ' + actor.role + ' cannot approve purchase orders. Attempt logged.' };
+        'Role ' + actor.role + ' is not authorised to approve proposals.');
+      return { ok: false, message: 'Denied: role ' + actor.role + ' cannot approve proposals. Attempt logged.' };
     }
     if (proposal.status !== 'pending_approval') {
       return { ok: false, message: 'Proposal is ' + proposal.status + ', not pending approval.' };

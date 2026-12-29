@@ -367,6 +367,7 @@ export function renderDashboard(): string {
 </main>
 <script>
 var state = null;
+var roleChoice = {};
 var pendingProposal = null;
 var params = new URLSearchParams(location.search);
 
@@ -762,8 +763,8 @@ function renderAutomation(d){
       + '<div class="p-id" dir="ltr">' + esc(p.proposalId) + '</div>'
       + '<div class="p-actions">'
       + '<select class="role-pick" data-pid="' + esc(p.proposalId) + '">'
-      + '<option value="pharmacist">Pharmacist</option>'
-      + '<option value="inventory_clerk">Inventory clerk</option>'
+      + '<option value="pharmacist"' + (roleChoice[p.proposalId] === 'inventory_clerk' ? '' : ' selected') + '>Pharmacist</option>'
+      + '<option value="inventory_clerk"' + (roleChoice[p.proposalId] === 'inventory_clerk' ? ' selected' : '') + '>Inventory clerk</option>'
       + '</select>'
       + '<button class="run mini" data-pid="' + esc(p.proposalId) + '">Approve</button>'
       + '</div>'
@@ -775,6 +776,14 @@ function renderAutomation(d){
     btns[b].addEventListener('click', function(){
       var picker = this.parentNode.querySelector('.role-pick');
       approveFromPanel(this.getAttribute('data-pid'), picker);
+    });
+  }
+  // The panel is repainted on every poll, so remember the role someone picked:
+  // after a refusal the same person should still see the role they chose.
+  var picks = el('pending').querySelectorAll('.role-pick');
+  for(var pk=0;pk<picks.length;pk++){
+    picks[pk].addEventListener('change', function(){
+      roleChoice[this.getAttribute('data-pid')] = this.value;
     });
   }
 

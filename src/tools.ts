@@ -185,7 +185,7 @@ export function executeTool(name: string, args: Args): unknown {
         supplier: p.supplierId,
         verification: { at_risk_before: p.atRiskBefore, at_risk_after: p.atRiskAfter },
         status: p.status,
-        approval: 'Human approval required. The agent cannot approve purchase orders.',
+        approval: 'Human approval required. The agent cannot approve proposals.',
       };
     }
     case 'simulate_session_increase': {

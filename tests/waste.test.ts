@@ -96,7 +96,7 @@ test('reduction: the pharmacist gate is the same one, and a clerk is still refus
   store.proposals.push(proposal);
   const denied = store.approve({ userId: 'clerk01', role: 'inventory_clerk' }, proposal.proposalId);
   assert.equal(denied.ok, false);
-  assert.match(denied.message, /Denied/);
+  assert.match(denied.message, /Denied: role inventory_clerk cannot approve proposals/);
   const approved = store.approve({ userId: 'pharm01', role: 'pharmacist' }, proposal.proposalId);
   assert.equal(approved.ok, true);
   const actions = store.audit.map((a) => a.action);
