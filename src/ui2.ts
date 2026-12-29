@@ -188,6 +188,15 @@ export function renderDashboard(): string {
     header{padding:13px 14px;gap:10px}
     #pending th:nth-child(4),#pending td:nth-child(4),#pending th:nth-child(5),#pending td:nth-child(5),#pending th:nth-child(6),#pending td:nth-child(6){display:none}
     #plan th:nth-child(2),#plan td:nth-child(2),#plan th:nth-child(4),#plan td:nth-child(4){display:none}
+    /* the two-column blocks size to their table unless told otherwise, which is
+       what pushed the page wider than the screen inside Details */
+    .cols > *{min-width:0}
+    .tw{min-width:0}
+    /* one left edge for everything in the header */
+    .spacer{display:none}
+    /* thumb-sized controls */
+    header button,header select,.p-actions select,.p-actions button,#autoRunBtn{min-height:44px}
+    details.q > summary{width:44px;height:44px}
   }
   .hidden{display:none}
 </style>
@@ -239,7 +248,7 @@ export function renderDashboard(): string {
   <div class="card" id="todayCard">
     <h2>Today - automatic check <span class="tag" id="autoSchedule">...</span></h2>
     <div class="strip-wrap">
-      <div class="strip-head"><span class="lbl">14 days ahead <span class="tag" id="horizon"></span></span><span class="strip-key"><i class="key risk"></i>risk<i class="key safe"></i>clear</span></div>
+      <div class="strip-head"><span class="lbl">14 days ahead <span class="tag" id="horizon"></span></span><span class="strip-key"><i class="key risk"></i>risk<i class="key safe"></i>safe</span></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="today-grid">
@@ -837,6 +846,9 @@ function approveFromPanel(proposalId, picker){
       var d = res.d;
       if(res.ok){ msg.className = 'msg ok'; msg.textContent = d.message || 'Approved.'; }
       else { msg.className = 'msg err'; msg.textContent = d.message || d.error || 'Rejected.'; }
+      // On a phone the cards stack, so the answer can land below the fold. Bring it
+      // into view; on a wide screen it is already visible and this does nothing.
+      if(msg.scrollIntoView){ msg.scrollIntoView({ block:'nearest' }); }
       return loadAutomation();
     });
 }
@@ -971,6 +983,7 @@ function sendDecision(role){
       var msg = el('gateMsg');
       if(res.ok){ msg.className = 'msg ok'; msg.textContent = d.message || 'Approved.'; }
       else { msg.className = 'msg err'; msg.textContent = d.message || d.error || 'Rejected.'; }
+      if(msg.scrollIntoView){ msg.scrollIntoView({ block:'nearest' }); }
       renderAudit(d.audit);
       applyOnly();
       scrollIfAsked();

@@ -17,6 +17,7 @@ export function renderPage(): string {
   label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
   select, textarea, button { font-family:inherit; font-size:15px; }
   select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  @media(max-width:560px){ select, textarea, button { font-size:13px; } select { padding:10px 8px; } }
   textarea { min-height:74px; resize:vertical; }
   button { margin-top:12px; background:var(--teal); color:#fff; border:0; padding:11px 20px; border-radius:8px; cursor:pointer; font-weight:600; }
   button:disabled { opacity:.6; cursor:default; }
