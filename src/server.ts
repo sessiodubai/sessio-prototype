@@ -327,6 +327,16 @@ const bootScenario = (SCENARIOS.includes(String(process.env.SESSIO_SCENARIO))
   : 'delay') as Scenario;
 applyScenario(bootScenario, true);
 
+// A judge may open this link after the host has slept and restarted the process.
+// Prepare the plan once at boot, through the same path the button uses, so the
+// page is never sitting empty. It prepares proposals and approves nothing.
+try {
+  const startupRun = runAutomaticCheck('startup');
+  console.log('[automation] startup run ' + startupRun.runId + ' ' + startupRun.outcome + ' - ' + startupRun.summary);
+} catch (e) {
+  console.error('[automation] startup run failed:', (e as Error).message);
+}
+
 server.listen(PORT, () => {
   const sched = startScheduler();
   console.log('Sessio demo running on http://localhost:' + PORT);

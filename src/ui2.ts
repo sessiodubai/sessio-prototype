@@ -592,7 +592,7 @@ function renderAnswer(text){
 function triggerLabel(t){
   if(t === 'schedule'){ return 'scheduled run of the daily check'; }
   if(t === 'manual'){ return 'manual run of the daily check'; }
-  if(t === 'startup'){ return 'run at startup'; }
+  if(t === 'startup'){ return 'automatic run at startup'; }
   return t || '-';
 }
 function outcomeLabel(run){
