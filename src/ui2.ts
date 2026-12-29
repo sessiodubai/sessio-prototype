@@ -588,8 +588,9 @@ function renderAnswer(text){
 }
 
 function triggerLabel(t){
-  if(t === 'schedule'){ return 'automatic (schedule)'; }
-  if(t === 'manual'){ return 'automatic (run button)'; }
+  if(t === 'schedule'){ return 'scheduled run of the daily check'; }
+  if(t === 'manual'){ return 'manual run of the daily check'; }
+  if(t === 'startup'){ return 'run at startup'; }
   return t || '-';
 }
 function outcomeLabel(run){
@@ -683,7 +684,20 @@ function renderAutomation(d){
   out.textContent = outcomeLabel(run);
   out.className = 'v ' + (run ? (run.outcome === 'proposal_prepared' ? 'good' : run.outcome === 'escalated' ? 'warn' : '') : '');
   var line = el('autoSummary');
-  line.textContent = run ? run.summary : 'Not run yet. Press the button to try it now, or wait for the scheduled time.';
+  var shortLine = 'Not run yet. Press the button to try it now, or wait for the scheduled time.';
+  if(run){
+    if(run.outcome === 'proposal_prepared'){
+      var count = (run.actions || []).length;
+      shortLine = count + (count === 1 ? ' action' : ' actions') + ' prepared. Waiting for approval.';
+    } else if(run.outcome === 'no_risk'){
+      shortLine = 'No sessions at risk. Nothing to approve.';
+    } else if(run.outcome === 'escalated'){
+      shortLine = 'Escalated to a person. The reason is in the audit trail.';
+    } else {
+      shortLine = run.summary;
+    }
+  }
+  line.textContent = shortLine;
   line.className = 'auto-line' + (run && run.outcome === 'escalated' ? ' warn' : (run && run.outcome === 'error' ? ' bad' : ''));
 
   renderMail(d);
@@ -725,7 +739,7 @@ function renderAutomation(d){
     cards += '<div class="p-card ' + kind + '">'
       + '<div class="p-top"><span class="p-badge ' + kind + '">' + kindIcon(kind) + kind + '</span>'
       + '<span class="p-branch">' + esc(a.branchName) + '</span>'
-      + '<span class="p-money">' + (a.money ? a.money.toLocaleString('en-US') + ' ' + esc(a.currency) + (a.kind === 'transfer' ? ' not spent' : '') : 'no money') + '</span></div>'
+      + '<span class="p-money">' + (a.money ? a.money.toLocaleString('en-US') + ' ' + esc(a.currency) + ((a.kind === 'transfer' || a.kind === 'cut') ? ' not spent' : '') : 'no money') + '</span></div>'
       + '<div class="p-line">' + esc(a.headline) + '</div>'
       + '<div class="p-id" dir="ltr">' + (a.proposalId ? esc(a.proposalId) : 'alert - no proposal') + '</div>'
       + '</div>';

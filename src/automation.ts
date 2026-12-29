@@ -646,12 +646,50 @@ export function resetAutomation(): void {
   stopScheduler();
 }
 
-function msUntilNext(at: string, from = new Date()): number {
+/**
+ * Offset of a time zone from UTC, in minutes, at a given instant. The centre
+ * runs on Dubai time whatever the host clock says, so the brief lands at 07:00
+ * there and not at 07:00 wherever the server happens to sit.
+ */
+function zoneOffsetMinutes(timeZone: string, at: Date): number {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone, hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    }).formatToParts(at);
+    const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+    const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute'), get('second'));
+    return (asUtc - at.getTime()) / 60000;
+  } catch {
+    return 0;
+  }
+}
+
+function msUntilNext(at: string, timeZone: string, from = new Date()): number {
   const [h, m] = at.split(':').map((n) => Number(n));
-  const target = new Date(from.getTime());
-  target.setHours(Number.isFinite(h) ? h : 7, Number.isFinite(m) ? m : 0, 0, 0);
-  if (target.getTime() <= from.getTime()) target.setDate(target.getDate() + 1);
-  return target.getTime() - from.getTime();
+  const hour = Number.isFinite(h) ? h : 7;
+  const minute = Number.isFinite(m) ? m : 0;
+  const offset = zoneOffsetMinutes(timeZone, from);
+  const wallNow = new Date(from.getTime() + offset * 60000);
+  const targetWall = new Date(wallNow.getTime());
+  targetWall.setUTCHours(hour, minute, 0, 0);
+  if (targetWall.getTime() <= wallNow.getTime()) targetWall.setUTCDate(targetWall.getUTCDate() + 1);
+  let targetUtc = targetWall.getTime() - offset * 60000;
+  const offsetAtTarget = zoneOffsetMinutes(timeZone, new Date(targetUtc));
+  if (offsetAtTarget !== offset) targetUtc = targetWall.getTime() - offsetAtTarget * 60000;
+  return targetUtc - from.getTime();
+}
+
+const ZONE_LABELS: Record<string, string> = {
+  'Asia/Dubai': 'Dubai time',
+  'Africa/Cairo': 'Cairo time',
+  'Asia/Riyadh': 'Riyadh time',
+  'UTC': 'UTC',
+};
+
+function zoneLabel(timeZone: string): string {
+  return ZONE_LABELS[timeZone] ?? timeZone;
 }
 
 function fire(trigger: AutomationTrigger): void {
@@ -674,11 +712,14 @@ export function stopScheduler(): void {
  * Starts the in-process schedule.
  *   SESSIO_AUTOMATION=off                      disable it
  *   SESSIO_AUTOMATION_INTERVAL_MINUTES=2       repeat every N minutes (demo)
- *   SESSIO_AUTOMATION_AT=07:00                 daily at a local time (default)
+ *   SESSIO_AUTOMATION_AT=07:00                 daily at that hour, in the center's zone
+ *   SESSIO_TZ=Asia/Dubai                       the center's zone (default Asia/Dubai)
  */
 export function startScheduler(): AutomationScheduleInfo {
   stopScheduler();
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'local';
+  // The center the product is sold to runs on its own clock: the brief lands at
+  // 07:00 Dubai time. SESSIO_TZ overrides it for a center in another zone.
+  const timezone = String(process.env.SESSIO_TZ ?? '').trim() || 'Asia/Dubai';
 
   if (String(process.env.SESSIO_AUTOMATION ?? '').toLowerCase() === 'off') {
     schedule = { mode: 'off', detail: 'disabled by SESSIO_AUTOMATION=off', at: null, intervalMinutes: null, nextRunAt: null, timezone };
@@ -704,7 +745,7 @@ export function startScheduler(): AutomationScheduleInfo {
 
   const at = String(process.env.SESSIO_AUTOMATION_AT ?? '07:00');
   const arm = () => {
-    const delay = msUntilNext(at);
+    const delay = msUntilNext(at, timezone);
     timer = setTimeout(() => {
       fire('schedule');
       arm();
@@ -712,7 +753,7 @@ export function startScheduler(): AutomationScheduleInfo {
     timer.unref();
     schedule = {
       mode: 'daily',
-      detail: 'every day at ' + at + ' (' + timezone + ')',
+      detail: 'every day at ' + at + ' ' + zoneLabel(timezone),
       at,
       intervalMinutes: null,
       nextRunAt: new Date(Date.now() + delay).toISOString(),
