@@ -43,6 +43,7 @@ export function renderPage(): string {
   <span>predictive procurement for dialysis centers - synthetic demo</span>
 </header>
 <main>
+  <div class="note" style="margin:0 0 12px">Demo on synthetic data. Email and supplier notifications are simulated.</div>
   <div class="card">
     <div class="row">
       <div>

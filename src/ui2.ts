@@ -108,6 +108,7 @@ export function renderDashboard(): string {
     <div>
       <h1>Sessio</h1>
       <div class="sub">Dialysis center operations dashboard - synthetic data</div>
+      <div class="sub">Demo on synthetic data. Email and supplier notifications are simulated.</div>
     </div>
   </div>
   <div class="spacer"></div>
