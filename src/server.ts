@@ -140,7 +140,11 @@ const server = createServer(async (req, res) => {
     try {
       const rawScenario = String(url.searchParams.get('scenario') ?? 'delay');
       const scenario = (SCENARIOS.includes(rawScenario) ? rawScenario : 'delay') as Scenario;
-      const ds = applyScenario(scenario);
+      // Reading state must never wipe a completed run. A plain page load asks for
+      // its own scenario here, and resetting on a read emptied the dashboard of the
+      // run the automatic check had just prepared. Only the explicit callers
+      // (a scenario change or a run) reset the store through applyScenario.
+      const ds = scenario === currentScenario ? store.dataset : buildScenario(scenario);
       const sim = simulate(ds);
       const limitingItem = Object.keys(sim.atRiskByItem)[0] ?? ds.items[0].itemId;
       // The purchase panel has to agree with the plan, so it is computed the way the
