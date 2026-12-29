@@ -155,7 +155,7 @@ test('the brief carries the whole picture: risk per branch, waste, the dashboard
   assert.ok(run.email!.body.split(/\s+/).filter(Boolean).length < 300, 'short enough to read in a minute');
   assert.deepEqual(run.email!.proposalIds, run.actions.map((a) => a.proposalId));
   // One gate, and the email never counts as one.
-  assert.match(body, /Approved in the dashboard, by a pharmacist or a supervisor/);
+  assert.match(body, /Approved in the dashboard, by a pharmacist:/);
   assert.match(body, /Replying to this email is not an approval/);
   assert.match(body, /cannot approve anything/);
   assert.equal(store.proposals.every((p) => p.status === 'pending_approval'), true, 'the email approved nothing');
@@ -248,7 +248,7 @@ test('with SMTP configured the message is actually transmitted and the result is
     assert.match(raw, /Content-Type: text\/plain; charset=UTF-8/);
     const body = decodeBody(raw);
     assert.match(body, new RegExp(run.proposal!.proposalId));
-    assert.match(body, /Approved in the dashboard, by a pharmacist or a supervisor/);
+    assert.match(body, /Approved in the dashboard, by a pharmacist:/);
 
     assert.equal(store.outbox[0].status, 'sent');
     assert.ok(store.outbox[0].sentAt);

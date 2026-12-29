@@ -13,7 +13,7 @@
  *      every time for the same data.
  *   2. It never approves anything. This module does not import the approval
  *      path and there is no approval call in it. A proposal it prepares sits as
- *      `pending_approval` until a pharmacist or supervisor approves it in the
+ *      `pending_approval` until a pharmacist approves it in the
  *      UI, exactly like a manually prepared one.
  */
 import { AUTOMATION_ACTOR, store } from './store';

@@ -96,6 +96,14 @@ test('unauthorised approval is blocked and logged; pharmacist approval succeeds'
   assert.ok(store.audit.some((e) => e.action === 'proposal_approved' && e.actorId === 'pharm01'));
 });
 
+test('a supervisor is refused: the pharmacist is the only approver', () => {
+  store.reset(applySupplierDelay(buildDataset(), '2026-12-13'));
+  const p = store.propose('dialyzer', 'SUP-FAST');
+  const denied = store.approve({ userId: 'sup01', role: 'supervisor' }, p.proposalId);
+  assert.equal(denied.ok, false);
+  assert.ok(store.audit.some((e) => e.action === 'approval_denied' && e.actorId === 'sup01'));
+});
+
 test('the agent has no approval tool: approve_purchase_order is rejected and writes nothing', () => {
   store.reset(applySupplierDelay(buildDataset(), '2026-12-13'));
   const before = store.audit.length;

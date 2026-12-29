@@ -3,7 +3,7 @@ import { buildProposal, buildReductionProposal, buildTransferProposal, ProposalD
 import { buildDataset } from './data';
 import { openRun, persistAudit, persistEmail, persistProposal } from './persistence';
 
-const APPROVER_ROLES: Role[] = ['pharmacist', 'supervisor'];
+const APPROVER_ROLES: Role[] = ['pharmacist'];
 
 /** Actor id used for everything the autonomous scheduled run writes. */
 export const AUTOMATION_ACTOR = 'scheduler';

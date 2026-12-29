@@ -227,7 +227,7 @@ export function composeMorningBrief(input: MorningBriefInput): { subject: string
 
   // 4. Where the decision happens, and the gate.
   lines.push('How to approve');
-  lines.push('\u2022 Approved in the dashboard, by a pharmacist or a supervisor:');
+  lines.push('\u2022 Approved in the dashboard, by a pharmacist:');
   lines.push('  ' + approvalUrl());
   lines.push('\u2022 Replying to this email is not an approval. The automatic run cannot approve anything, ' +
     'and every step it took is in the audit trail.');

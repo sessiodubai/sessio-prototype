@@ -101,7 +101,7 @@ npm run demo           # prints the risk, the waste figures and the audit trail
 ## The human gate
 
 The agent and the automatic run prepare proposals. They cannot approve them. A
-pharmacist or a supervisor approves in the dashboard; an inventory clerk is
+pharmacist approves in the dashboard; an inventory clerk is
 refused by a server-side role check and the attempt is written to the audit
 trail. Supplier notification after approval is simulated: nothing is ordered.
 

@@ -139,7 +139,7 @@ export function renderDashboard(): string {
     <div class="auto-line" id="autoSummary" dir="ltr">Not run yet.</div>
     <div class="auto-actions">
       <button class="run" id="autoRunBtn">Run the automatic check now</button>
-      <span class="auto-hint">No question to the agent: the engine reads the session schedule and the stock and computes on its own. What comes out is a proposal, and nothing is approved without a pharmacist or a supervisor.</span>
+      <span class="auto-hint">No question to the agent: the engine reads the session schedule and the stock and computes on its own. What comes out is a proposal, and nothing is approved without a pharmacist.</span>
     </div>
     <h2 style="margin-top:18px">The center, branch by branch</h2>
     <table id="branches">
