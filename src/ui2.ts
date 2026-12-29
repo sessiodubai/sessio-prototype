@@ -464,6 +464,12 @@ function loadState(){
     el('k2h').textContent = d.kpis.totalAtRisk > 0 ? 'needs a decision now' : 'no risk expected';
     el('k3').textContent = d.kpis.firstRiskDate ? fmtDate(d.kpis.firstRiskDate) : 'none';
     el('k3h').textContent = d.kpis.firstRiskDate ? 'stock covers the days before this' : 'stock covers the horizon';
+    // Approved decisions move the projection, so the cards have to stop shouting
+    // red and amber when the risk is actually gone.
+    var k2card = el('k2').closest ? el('k2').closest('.kpi') : null;
+    if(k2card){ k2card.className = 'kpi ' + (d.kpis.totalAtRisk > 0 ? 'bad' : 'good'); }
+    var k3card = el('k3').closest ? el('k3').closest('.kpi') : null;
+    if(k3card){ k3card.className = 'kpi ' + (d.kpis.firstRiskDate ? 'warn' : 'good'); }
     el('k4').textContent = d.confidence.level === 'high' ? 'High' : (d.confidence.level === 'medium' ? 'Medium' : 'Low');
     el('k4h').textContent = d.confidence.reasons && d.confidence.reasons.length ? d.confidence.reasons[0] : '';
     el('horizon').textContent = d.kpis.horizonStart + ' → ' + d.kpis.horizonEnd;
@@ -500,7 +506,7 @@ function loadState(){
     var pctConf = d.confidence.level === 'high' ? 1 : (d.confidence.level === 'medium' ? 0.62 : 0.3);
     ring('r1', opDays / totalDays, '#0f8b8d');
     ring('r2', pctRisk, '#c0392b');
-    ring('r3', pctClear, '#b7791f');
+    ring('r3', pctClear, d.kpis.firstRiskDate ? '#b7791f' : '#1f7a4d');
     ring('r4', pctConf, d.confidence.level === 'high' ? '#1f7a4d' : (d.confidence.level === 'medium' ? '#b7791f' : '#c0392b'));
 
     var srows = '';
@@ -849,7 +855,8 @@ function approveFromPanel(proposalId, picker){
       // On a phone the cards stack, so the answer can land below the fold. Bring it
       // into view; on a wide screen it is already visible and this does nothing.
       if(msg.scrollIntoView){ msg.scrollIntoView({ block:'nearest' }); }
-      return loadAutomation();
+      // The decision moves the projection, so the KPI row has to be re-read too.
+      return loadAutomation().then(function(){ return loadState(); });
     });
 }
 
@@ -985,6 +992,7 @@ function sendDecision(role){
       else { msg.className = 'msg err'; msg.textContent = d.message || d.error || 'Rejected.'; }
       if(msg.scrollIntoView){ msg.scrollIntoView({ block:'nearest' }); }
       renderAudit(d.audit);
+      loadState();
       applyOnly();
       scrollIfAsked();
     });

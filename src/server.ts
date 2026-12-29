@@ -1,6 +1,7 @@
 import { createServer, IncomingMessage, ServerResponse } from 'node:http';
 import { runAgent } from './agent';
 import { store } from './store';
+import { withApprovedDecisions } from './applied';
 import { applySupplierDelay, buildDataset, makeDataStale, STANDARD_SESSION, withNewPatients } from './data';
 import { renderPage } from './ui';
 import { renderDashboard } from './ui2';
@@ -164,7 +165,9 @@ const server = createServer(async (req, res) => {
       // its own scenario here, and resetting on a read emptied the dashboard of the
       // run the automatic check had just prepared. Only the explicit callers
       // (a scenario change or a run) reset the store through applyScenario.
-      const ds = scenario === currentScenario ? store.dataset : buildScenario(scenario);
+      const ds = scenario === currentScenario
+        ? withApprovedDecisions(store.dataset, store.proposals)
+        : buildScenario(scenario);
       const sim = simulate(ds);
       const limitingItem = Object.keys(sim.atRiskByItem)[0] ?? ds.items[0].itemId;
       // The purchase panel has to agree with the plan, so it is computed the way the
