@@ -260,7 +260,7 @@ export function renderDashboard(): string {
     <div class="auto-line" id="autoSummary" dir="ltr">Not run yet.</div>
     <div class="auto-actions">
       <button class="run" id="autoRunBtn">Run the automatic check now</button>
-      <span class="auto-hint">The engine computes on its own; nothing is approved without a pharmacist.</span>
+      <span class="auto-hint">The agent computes on its own; nothing is approved without a pharmacist.</span>
     </div>
   </div>
 
@@ -290,7 +290,7 @@ export function renderDashboard(): string {
         <div class="tw"><table id="stock"><thead><tr><th>Item</th><th>On hand</th><th>Needed (14 days)</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div>
-        <h2>To purchase <span class="tag">computed by the engine</span></h2>
+        <h2>To purchase <span class="tag">computed by the agent</span></h2>
         <div class="tw"><table id="req"><tbody></tbody></table></div>
         <div class="note" id="reqnote"></div>
         <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Suppliers for this item</h2>
@@ -300,7 +300,7 @@ export function renderDashboard(): string {
     </div>
 
     <div id="wasteCard" style="margin-top:18px">
-      <h2>Waste and frozen money <span class="tag">second leak - engine-computed</span></h2>
+      <h2>Waste and frozen money <span class="tag">second leak - agent-computed</span></h2>
       <div class="today-grid">
         <div class="f"><div class="k">Stock on hand</div><div class="v" id="w1">-</div><div class="k" id="w1h"></div></div>
         <div class="f"><div class="k">Expiring before use</div><div class="v bad" id="w2">-</div><div class="k" id="w2h"></div></div>
@@ -319,7 +319,7 @@ export function renderDashboard(): string {
       </div>
       <h2 style="font-size:12.5px;color:#63788c;font-weight:600;margin:14px 0 8px">Sitting still: old stock the next 14 days will not use</h2>
       <div class="tw"><table id="wasteStag"><thead><tr><th>Item</th><th>Batch</th><th>Qty</th><th>Received</th><th>Days on shelf</th><th>Value</th></tr></thead><tbody></tbody></table></div>
-      <div class="note" id="wasteNote">The engine values every batch at the reference prices in the item master. This is the price of the stock, not a saving and not a loss booked anywhere.</div>
+      <div class="note" id="wasteNote">The agent values every batch at the reference prices in the item master. This is the price of the stock, not a saving and not a loss booked anywhere.</div>
     </div>
 
     <h2 style="margin-top:18px">Email to the pharmacist <span class="tag" id="mailTag">-</span></h2>
@@ -595,7 +595,7 @@ function loadState(){
       + '<tr><th>Required by</th><td>' + (r.requiredBy ? fmtDate(r.requiredBy) : '-') + '</td></tr>'
       + '<tr><th>Best supplier</th><td>' + (best ? esc(best.name) + (best.feasible ? ' (can deliver in time)' : ' (cannot deliver in time)') : '-') + '</td></tr>';
     el('req').querySelector('tbody').innerHTML = rrows;
-    el('reqnote').textContent = 'This number is computed by the engine, not by the model. The agent calls it as a tool.';
+    el('reqnote').textContent = 'This number comes from the agent\'s calculation, not from the model.';
 
     var sup = d.suppliers || [];
     var sups = '';
@@ -950,7 +950,7 @@ el('run').addEventListener('click', function(){
   var btn = el('run');
   btn.disabled = true; btn.textContent = 'Running...';
   el('agentErr').textContent = '';
-  el('steps').innerHTML = '<div class="step">The agent is reading the sessions and the stock and calling the engine tools...</div>';
+  el('steps').innerHTML = '<div class="step">The agent is reading the sessions and the stock and running its calculation...</div>';
   fetch('/api/ask', {
     method:'POST', headers:{'content-type':'application/json'},
     body: JSON.stringify({ scenario: el('scenario').value, question: 'Which dialysis sessions are at risk in the next 14 days, and what is the safest procurement action?' })

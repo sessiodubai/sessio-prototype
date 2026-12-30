@@ -45,7 +45,7 @@ export const functionDeclarations: FunctionDeclaration[] = [
   },
   {
     name: 'propose_purchase_order',
-    description: 'Create a procurement proposal for an item from a chosen supplier. The deterministic engine calculates the quantity, the required-by date and the expected delivery, then re-runs the projection to verify the proposal. Never pass a quantity.',
+    description: 'Create a procurement proposal for an item from a chosen supplier. The agent\'s fixed calculation sets the quantity, the required-by date and the expected delivery, then re-runs the projection to verify the proposal. Never pass a quantity.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -170,7 +170,7 @@ export function executeTool(name: string, args: Args): unknown {
         sessions_at_risk_before: draft.verification.atRiskBefore,
         sessions_at_risk_after: draft.verification.atRiskAfter,
         resolved: draft.verification.resolved,
-        note: 'Quantity and delivery date were calculated by the deterministic engine, not by the model.',
+        note: 'Quantity and delivery date come from the agent\'s calculation, not from the model.',
       };
     }
     case 'explain_proposal': {
