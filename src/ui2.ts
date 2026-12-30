@@ -595,7 +595,7 @@ function loadState(){
       + '<tr><th>Required by</th><td>' + (r.requiredBy ? fmtDate(r.requiredBy) : '-') + '</td></tr>'
       + '<tr><th>Best supplier</th><td>' + (best ? esc(best.name) + (best.feasible ? ' (can deliver in time)' : ' (cannot deliver in time)') : '-') + '</td></tr>';
     el('req').querySelector('tbody').innerHTML = rrows;
-    el('reqnote').textContent = 'This number comes from the agent\'s calculation, not from the model.';
+    el('reqnote').textContent = "This number comes from the agent's calculation, not from the model.";
 
     var sup = d.suppliers || [];
     var sups = '';
