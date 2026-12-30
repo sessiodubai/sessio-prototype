@@ -1,8 +1,8 @@
 # Sessio
 
 Procurement agent for a single dialysis center, built for the Create AI Agents
-Championship (Best Business AI Agent). A deterministic supply engine owns every
-number; a bounded Gemini agent calls the engine as tools and explains the result.
+Championship (Best Business AI Agent). The agent's deterministic calculation owns every
+number; a bounded Gemini model calls it as a tool and explains the result.
 A human approves every purchase order.
 
 ## Run it
@@ -50,7 +50,7 @@ waiting.
 
 The scheduled run never calls the model. `src/automation.ts` imports no Gemini
 client and no agent code; it reads the session schedule and the stock, computes
-risk with the deterministic engine, and prepares a proposal. It cannot approve
+risk with the agent's deterministic calculation, and prepares a proposal. It cannot approve
 anything: the approval path lives in the UI and in the store, and the automation
 module does not import it. Tests assert both of these.
 
@@ -78,7 +78,7 @@ outbox and the dashboard says so. It is sent for real only when `SESSIO_SMTP_HOS
 ## The waste side: excess stock and expiry
 
 The same projection that finds at-risk sessions also prices what never reaches a
-patient. Two figures, both computed by the engine from the scheduled sessions:
+patient. Two figures, both computed by the agent's calculation from the scheduled sessions:
 
 - **Expiring before use**: batches the projection expects to still be on hand when
   they expire, inside the horizon, valued at the reference price in the item master.
@@ -87,7 +87,7 @@ patient. Two figures, both computed by the engine from the scheduled sessions:
 
 Both appear on the dashboard in the *Waste and frozen money* card, next to the
 at-risk number. Every item above its need can be cut from the next planned order
-(`PO-2001`..`PO-2005` in the synthetic data): the engine builds a **reduction
+(`PO-2001`..`PO-2005` in the synthetic data): the agent builds a **reduction
 proposal**, re-runs the projection with the cut units taken off the shelf over a
 longer window, and refuses to propose a cut that would put a single session at
 risk. The reduction goes through the same pharmacist approval gate as a purchase,
