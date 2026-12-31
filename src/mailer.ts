@@ -214,7 +214,7 @@ export function composeMorningBrief(input: MorningBriefInput): { subject: string
 
   // 3. Every decision on one line. The proof behind each one is on the attached
   //    page, which the run renders from the same numbers.
-  lines.push('What is waiting for you');
+  lines.push('What needs your approval');
   for (const action of input.actions) {
     const label = action.kind === 'alert' ? 'Alert' : 'Approve';
     lines.push('\u2022 ' + label + ': ' + action.headline + (action.proposalId ? ' (' + action.proposalId + ')' : '') + '.');
