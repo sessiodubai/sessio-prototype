@@ -631,7 +631,7 @@ function triggerLabel(t){
   if(t === 'schedule'){ return 'scheduled run of the daily check'; }
   if(t === 'manual'){ return 'manual run of the daily check'; }
   if(t === 'startup'){ return 'automatic run at startup'; }
-  if(t === 'reset'){ return 'automatic run from the reset button'; }
+  if(t === 'reset'){ return 'automatic run at 07:00'; }
   return t || '-';
 }
 function outcomeLabel(run){
