@@ -426,8 +426,8 @@ export function prepareBranchEmail(proposal: Proposal, dataset: Dataset, approve
     status: config ? 'sending' : 'outbox',
     detail: config
       ? 'Sending it over SMTP (' + config.host + ':' + config.port + ') to the receiving branch.'
-      : 'SMTP is not configured, so the email to the branch is recorded in the app outbox instead of being sent. ' +
-        'Set SESSIO_SMTP_HOST to send it for real.',
+      : 'Demo build: branch emails are recorded in the app outbox instead of being sent. ' +
+        'Nothing was transmitted.',
     sentAt: null,
   };
 
