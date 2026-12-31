@@ -291,7 +291,7 @@ export function prepareMorningBrief(input: MorningBriefInput): EmailMessage {
         (input.snapshot ? ' with ' + input.snapshot.name + ' attached.' : '.')
       : 'Demo build: the email is recorded in the app outbox instead of being sent' +
         (input.snapshot ? ', with ' + input.snapshot.name + ' attached in the record.' : '.') +
-        '.',
+        '',
     sentAt: null,
   };
 
