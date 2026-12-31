@@ -289,15 +289,15 @@ export function prepareMorningBrief(input: MorningBriefInput): EmailMessage {
     detail: config
       ? 'Sending it over SMTP (' + config.host + ':' + config.port + ')' +
         (input.snapshot ? ' with ' + input.snapshot.name + ' attached.' : '.')
-      : 'SMTP is not configured, so the email is recorded in the app outbox instead of being sent' +
+      : 'Demo build: the email is recorded in the app outbox instead of being sent' +
         (input.snapshot ? ', with ' + input.snapshot.name + ' attached in the record.' : '.') +
-        ' Set SESSIO_SMTP_HOST to send it for real.',
+        '.',
     sentAt: null,
   };
 
   const deliveryNote = config
     ? 'Sending it over SMTP to ' + config.host + ':' + config.port + '.'
-    : 'SMTP is not configured, so it is in the app outbox and nothing was transmitted.';
+    : 'Demo build: it is in the app outbox and nothing was transmitted.';
 
   const covers = proposalIds.length ? proposalIds.join(', ') : 'no proposal';
 
@@ -435,7 +435,7 @@ export function prepareBranchEmail(proposal: Proposal, dataset: Dataset, approve
   store.log(AUTOMATION_ACTOR, 'agent', 'branch_email_prepared', proposal.proposalId, 'approved', email.status,
     "The transfer was approved, so the run emailed the receiving branch's pharmacist (" + contact.email + ' at ' +
     to.name + ') with the item, quantity, batch and expiry, arrival date and proposal id, asking them to confirm ' +
-    'they need it. ' + (config ? 'Sending it over SMTP.' : 'Nothing was transmitted: SMTP is not configured.') +
+    'they need it. ' + (config ? 'Sending it over SMTP.' : 'Nothing was transmitted.') +
     ' The email follows the approval; it is not an approval and it moves nothing.',
     { automatic: true, trigger: 'transfer_approved' });
 
