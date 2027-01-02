@@ -72,7 +72,12 @@ const server = createServer(async (req, res) => {
 
   if (req.method === 'GET' && (url.pathname === '/dashboard' || url.pathname === '/v2')) {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(renderDashboard());
+    // The page ships with the state it is about to show: the first paint is the
+    // dashboard, not an empty one that fills in a few seconds later.
+    const dayLabel = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dubai', day: 'numeric', month: 'long', year: 'numeric',
+    }).format(new Date(store.dataset.now));
+    res.end(renderDashboard({ dayLabel, boot: automationState() }));
     return;
   }
 

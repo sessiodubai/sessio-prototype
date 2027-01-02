@@ -83,8 +83,8 @@ function buildSessions(): DialysisSession[] {
 
 export function buildDataset(): Dataset {
   return {
-    now: '2026-12-07T06:00:00Z',
-    lastInventoryUpdate: '2026-12-07T05:30:00Z',
+    now: '2026-12-07T03:00:00Z',
+    lastInventoryUpdate: '2026-12-07T02:30:00Z',
     settings: {
       forecastHorizonDays: WINDOW_DAYS,
       safetyDays: 1,

@@ -192,9 +192,17 @@ function pad(n: number): string {
 
 function nextRunId(): string {
   seq++;
-  const d = new Date();
-  return 'AUTO-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
-    '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '-' + pad(seq);
+  // The demo runs on a simulated clock, so the id names the scenario day in the
+  // center's zone, not the wall clock of whichever machine serves the request.
+  const d = new Date(store.dataset?.now ?? Date.now());
+  const parts: Record<string, string> = {};
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  });
+  for (const part of fmt.formatToParts(d)) parts[part.type] = part.value;
+  return 'AUTO-' + parts.year + parts.month + parts.day +
+    '-' + parts.hour + parts.minute + parts.second + '-' + pad(seq);
 }
 
 function hoursBetween(fromIso: string, toIso: string): number {

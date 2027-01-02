@@ -1,4 +1,4 @@
-export function renderDashboard(): string {
+export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): string {
   return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -246,18 +246,18 @@ export function renderDashboard(): string {
   </div>
 
   <div class="card" id="todayCard">
-    <h2>Today - automatic check <span class="tag" id="autoSchedule">...</span></h2>
+    <h2>${opts && opts.dayLabel ? opts.dayLabel : 'Scenario day'} - automatic check <span class="tag" id="autoSchedule">...</span></h2>
     <div class="strip-wrap">
       <div class="strip-head"><span class="lbl">14 days ahead <span class="tag" id="horizon"></span></span><span class="strip-key"><i class="key risk"></i>risk<i class="key safe"></i>safe</span></div>
       <div class="strip" id="strip"></div>
     </div>
     <div class="today-grid">
-      <div class="f"><div class="k">Last run</div><div class="v" id="autoWhen">Not run yet</div></div>
+      <div class="f"><div class="k">Last run</div><div class="v" id="autoWhen">...</div></div>
       <div class="f"><div class="k">How it ran</div><div class="v" id="autoTrigger">-</div></div>
       <div class="f"><div class="k">Sessions at risk</div><div class="v" id="autoRisk">-</div></div>
       <div class="f"><div class="k">Outcome</div><div class="v" id="autoOutcome">-</div></div>
     </div>
-    <div class="auto-line" id="autoSummary" dir="ltr">Not run yet.</div>
+    <div class="auto-line" id="autoSummary" dir="ltr">Reading the automatic check...</div>
     <div class="auto-actions">
       <button class="run" id="autoRunBtn">Run the automatic check now</button>
       <span class="auto-hint">The agent computes on its own; nothing is approved without a pharmacist.</span>
@@ -345,7 +345,7 @@ export function renderDashboard(): string {
     <div class="note">The run button does exactly what the scheduled check does.</div>
 
     <div id="agentCard" style="margin-top:18px">
-      <h2>Agent <span class="tag" id="agenttag">Not run yet</span></h2>
+      <h2>Agent <span class="tag" id="agenttag">Ready</span></h2>
       <div id="steps"></div>
       <div id="answerWrap" class="hidden">
         <h2 style="margin-top:14px">Answer</h2>
@@ -381,6 +381,7 @@ export function renderDashboard(): string {
     </div>
   </details>
 </main>
+<script>window.__SESSIO_BOOT__ = ${JSON.stringify(opts && opts.boot ? opts.boot : null).replace(/</g, '\\u003c')};</script>
 <script>
 var state = null;
 var roleChoice = {};
@@ -643,9 +644,13 @@ function outcomeLabel(run){
 }
 function fmtReal(iso){
   if(!iso){ return '-'; }
+  // The scenario clock is Dubai time, so show it that way rather than in whatever
+  // zone the visitor's laptop happens to be set to.
   var d = new Date(iso);
-  var p = function(n){ return (n < 10 ? '0' : '') + n; };
-  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' - ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  var f = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Dubai', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+  var arr = f.formatToParts(d), o = {};
+  for(var i=0;i<arr.length;i++){ o[arr[i].type] = arr[i].value; }
+  return o.day + '/' + o.month + ' - ' + o.hour + ':' + o.minute;
 }
 
 function mailStatus(e){
@@ -738,6 +743,25 @@ function branchBlocksHtml(found){
       + '</div>';
   }
   return blocks;
+}
+
+// The four KPI tiles come from the same numbers the run already computed, so the
+// first paint is the dashboard and not four dashes waiting for /api/state.
+function paintBootKpis(boot){
+  var run = boot && boot.lastRun;
+  if(!run || !run.found){ return; }
+  var f = run.found;
+  if(el('k1')){ el('k1').textContent = f.totalScheduled; }
+  if(el('k1h') && run.read && run.read.horizon){ el('k1h').textContent = run.read.horizon.start + ' to ' + run.read.horizon.end; }
+  if(el('k2')){ el('k2').textContent = f.totalAtRisk; }
+  if(el('k2h')){ el('k2h').textContent = f.totalAtRisk > 0 ? 'needs a decision now' : 'no risk expected'; }
+  if(el('k3')){ el('k3').textContent = f.firstRiskDate ? fmtDate(f.firstRiskDate) : 'none'; }
+  if(el('k3h')){ el('k3h').textContent = f.firstRiskDate ? 'stock covers the days before this' : 'stock covers the horizon'; }
+  if(f.confidence){
+    if(el('k4')){ el('k4').textContent = f.confidence.level === 'high' ? 'High' : (f.confidence.level === 'medium' ? 'Medium' : 'Low'); }
+    if(el('k4h') && f.confidence.reasons && f.confidence.reasons.length){ el('k4h').textContent = f.confidence.reasons[0]; }
+  }
+  if(el('horizon') && run.read && run.read.horizon){ el('horizon').textContent = run.read.horizon.start + ' \u2192 ' + run.read.horizon.end; }
 }
 
 var liveBranchRisk = null;
@@ -941,7 +965,7 @@ el('scenario').addEventListener('change', function(){
   el('steps').innerHTML = '';
   el('answerWrap').classList.add('hidden');
   el('propCard').classList.add('hidden');
-  el('agenttag').textContent = 'Not run yet';
+  el('agenttag').textContent = 'Ready';
   el('agentErr').textContent = '';
   loadState();
 });
@@ -1087,6 +1111,7 @@ if(wantedScenario === 'baseline' || wantedScenario === 'delay' || wantedScenario
 }
 
 var step = params.get('step');
+if(window.__SESSIO_BOOT__){ try { paintBootKpis(window.__SESSIO_BOOT__); renderAutomation(window.__SESSIO_BOOT__); } catch(e){} }
 loadAutomation();
 // The dashboard refreshes itself, so a run the scheduler makes at 07:00 shows up
 // without anyone touching the page.

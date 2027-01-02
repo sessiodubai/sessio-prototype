@@ -116,8 +116,15 @@ function money(value: number): string {
 function localStamp(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return pad(date.getDate()) + '/' + pad(date.getMonth() + 1) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  // The brief is written in the center's zone, so the stamp matches the schedule
+  // the dashboard shows instead of the server's own clock.
+  const parts: Record<string, string> = {};
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dubai', day: '2-digit', month: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  for (const part of fmt.formatToParts(date)) parts[part.type] = part.value;
+  return parts.day + '/' + parts.month + ' ' + parts.hour + ':' + parts.minute;
 }
 
 /** English plural for a label, so "22 unit" never ships. */

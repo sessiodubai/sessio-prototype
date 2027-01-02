@@ -81,7 +81,7 @@ test('every automatic run is written to the audit trail and marked automatic', (
   const started = automatic[0];
   assert.match(started.rationale, /84 scheduled sessions/);
   assert.match(started.rationale, /2026-12-07 to 2026-12-20/);
-  assert.match(started.rationale, /Inventory snapshot 2026-12-07T05:30:00Z/);
+  assert.match(started.rationale, /Inventory snapshot 2026-12-07T02:30:00Z/);
   assert.deepEqual(run.auditEventIds, automatic.map((e) => e.eventId));
 });
 
