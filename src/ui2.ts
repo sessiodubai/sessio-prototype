@@ -91,6 +91,7 @@ export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): s
   .auto-hint{font-size:11.5px;color:var(--muted);line-height:1.7;max-width:520px}
   .badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:#0b6b6d;font-weight:600}
   .badge.auto{background:#eaf3fb;color:#1d5c8f}
+  .badge.sys{background:#eef1f5;color:#4a5c6e}
   .badge.ok{background:var(--green-soft);color:var(--green)}
   .badge.warn{background:var(--amber-soft);color:#7a5312}
   .badge.bad{background:var(--red-soft);color:var(--red)}
@@ -461,6 +462,14 @@ function auditWho(a){
   var person = (window.__SESSIO_PEOPLE__ || {})[id];
   return person && person.name ? person.name + ' (' + id + ')' : id;
 }
+// Automatic is the scheduled run; a named account is a person; anything else
+// (the simulated supplier notice) is the system, not somebody's decision.
+function auditTag(a){
+  if(a.automatic){ return '<span class="badge auto">Automatic</span>'; }
+  var person = (window.__SESSIO_PEOPLE__ || {})[a.actorId || ''];
+  if(person){ return '<span class="badge">Person</span>'; }
+  return '<span class="badge sys">System</span>';
+}
 function auditRowHtml(a){
   return '<tr>'
     + '<td class="small" dir="ltr">' + esc(a.eventId) + '</td>'
@@ -469,7 +478,7 @@ function auditRowHtml(a){
     + '<td class="small">' + esc(a.actorRole || '-') + '</td>'
     + '<td class="small" title="' + esc(a.rationale || '') + '">' + esc(auditAction(a)) + '</td>'
     + '<td class="small" dir="ltr">' + esc((a.previousStatus || '-') + ' \u2192 ' + (a.newStatus || '-')) + '</td>'
-    + '<td>' + (a.automatic ? '<span class="badge auto">Automatic</span>' : '<span class="badge">Person</span>') + '</td>'
+    + '<td>' + auditTag(a) + '</td>'
     + '</tr>';
 }
 function renderAudit(list){
