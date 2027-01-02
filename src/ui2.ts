@@ -1,4 +1,7 @@
+import { PEOPLE } from './people.js';
+
 export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): string {
+  const people = JSON.stringify(PEOPLE).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -381,7 +384,7 @@ export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): s
     </div>
   </details>
 </main>
-<script>window.__SESSIO_BOOT__ = ${JSON.stringify(opts && opts.boot ? opts.boot : null).replace(/</g, '\\u003c')};</script>
+<script>window.__SESSIO_BOOT__ = ${JSON.stringify(opts && opts.boot ? opts.boot : null).replace(/</g, '\\u003c')};window.__SESSIO_PEOPLE__ = ${people};</script>
 <script>
 var state = null;
 var roleChoice = {};
@@ -454,7 +457,9 @@ function auditAction(a){
 }
 function auditWho(a){
   if(a.automatic){ return 'scheduler'; }
-  return a.actorId || 'unknown';
+  var id = a.actorId || 'unknown';
+  var person = (window.__SESSIO_PEOPLE__ || {})[id];
+  return person && person.name ? person.name + ' (' + id + ')' : id;
 }
 function auditRowHtml(a){
   return '<tr>'
