@@ -77,7 +77,25 @@ const server = createServer(async (req, res) => {
     const dayLabel = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Dubai', day: 'numeric', month: 'long', year: 'numeric',
     }).format(new Date(store.dataset.now));
-    res.end(renderDashboard({ dayLabel, boot: automationState() }));
+    res.end(renderDashboard({ dayLabel, boot: { ...automationState(), audit: store.audit.slice(-12) } }));
+    return;
+  }
+
+  // The dashboard page the morning brief was rendered with, so the outbox can
+  // show the attachment the message says it carries.
+  if (req.method === 'GET' && url.pathname === '/api/outbox/attachment') {
+    const emailId = String(url.searchParams.get('emailId') ?? '');
+    const email = store.outbox.find((m) => m.emailId === emailId);
+    if (!email || !email.attachmentHtml) {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      res.end('No attachment for that message.');
+      return;
+    }
+    res.writeHead(200, {
+      'content-type': 'text/html; charset=utf-8',
+      'content-disposition': 'inline; filename="' + (email.attachmentName ?? 'sessio-dashboard.html') + '"',
+    });
+    res.end(email.attachmentHtml);
     return;
   }
 

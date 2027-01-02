@@ -339,7 +339,7 @@ export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): s
 
     <h2 style="margin-top:18px">Recent audit events <span class="tag">automatic is tagged</span></h2>
     <div class="tw"><table id="autoAudit">
-      <thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Status</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>What changed</th><th>Tag</th></tr></thead>
       <tbody></tbody>
     </table></div>
     <div class="note">The run button does exactly what the scheduled check does.</div>
@@ -377,7 +377,7 @@ export function renderDashboard(opts?: { dayLabel?: string; boot?: unknown }): s
         <div class="msg" id="gateMsg"></div>
       </div>
       <h2 style="margin-top:18px">Audit trail</h2>
-      <div class="tw"><table id="audit"><thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <div class="tw"><table id="audit"><thead><tr><th>#</th><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>What changed</th><th>Tag</th></tr></thead><tbody></tbody></table></div>
     </div>
   </details>
 </main>
@@ -432,11 +432,44 @@ function scrollIfAsked(){
   if(node){ node.scrollIntoView({ block: 'start' }); }
 }
 
+// One row builder for both audit tables, so the evidence a judge reads is the
+// same wherever they look: when, who, which role, what changed, and whether a
+// person or the automatic run wrote it.
+var AUDIT_ACTIONS = {
+  automation_run_started: 'Automatic run started',
+  automation_risk_assessed: 'Risk assessed',
+  transfer_proposed: 'Transfer proposed',
+  proposal_created: 'Purchase proposed',
+  reduction_proposed: 'Order cut proposed',
+  automation_plan_prepared: 'Plan prepared',
+  pharmacist_email_prepared: 'Morning brief written',
+  branch_email_prepared: 'Branch email written',
+  approval_denied: 'Approval refused',
+  proposal_approved: 'Proposal approved',
+  supplier_notification_simulated: 'Supplier notice simulated',
+  escalation: 'Escalated to a person'
+};
+function auditAction(a){
+  return AUDIT_ACTIONS[a.action] || String(a.action || '').replace(/_/g, ' ');
+}
+function auditWho(a){
+  if(a.automatic){ return 'scheduler'; }
+  return a.actorId || 'unknown';
+}
+function auditRowHtml(a){
+  return '<tr>'
+    + '<td class="small" dir="ltr">' + esc(a.eventId) + '</td>'
+    + '<td class="small" dir="ltr">' + esc(fmtReal(a.timestamp)) + '</td>'
+    + '<td class="small" dir="ltr"><b>' + esc(auditWho(a)) + '</b></td>'
+    + '<td class="small">' + esc(a.actorRole || '-') + '</td>'
+    + '<td class="small" title="' + esc(a.rationale || '') + '">' + esc(auditAction(a)) + '</td>'
+    + '<td class="small" dir="ltr">' + esc((a.previousStatus || '-') + ' \u2192 ' + (a.newStatus || '-')) + '</td>'
+    + '<td>' + (a.automatic ? '<span class="badge auto">Automatic</span>' : '<span class="badge">Person</span>') + '</td>'
+    + '</tr>';
+}
 function renderAudit(list){
-  var rows = (list || []).map(function(a){
-    return '<tr><td>' + a.eventId + '</td><td>' + a.actorRole + '</td><td>' + a.action + '</td><td>' + (a.previousStatus || '-') + ' → ' + (a.newStatus || '-') + '</td></tr>';
-  }).join('');
-  el('audit').querySelector('tbody').innerHTML = rows;
+  var rows = (list || []).map(auditRowHtml).join('');
+  el('audit').querySelector('tbody').innerHTML = rows || '<tr><td colspan="7" class="note">No events yet.</td></tr>';
 }
 
 function showProposal(pending){
@@ -685,6 +718,14 @@ function renderBranchMail(list){
   el('branchMailNote').textContent = e.detail;
 }
 
+// The brief carries a URL and a link to the attached page; both have to be
+// clickable, and nothing else in the message may become markup.
+function linkifyMail(text){
+  return esc(text).replace(/(https?:\\/\\/[^\\s<]+)/g, function(u){
+    return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+  });
+}
+
 function renderMail(d){
   var list = d.outbox || [];
   var e = lastOf(list, false);
@@ -708,8 +749,12 @@ function renderMail(d){
     '<div class="row"><span class="k">Status</span><span class="badge ' + s.cls + '">' + s.label + '</span></div>' +
     '<div class="row"><span class="k">Covers</span><span dir="ltr">' +
       esc((e.proposalIds && e.proposalIds.length ? e.proposalIds : [e.proposalId || '-']).join(', ')) + '</span></div>' +
-    (e.attachmentName ? '<div class="row"><span class="k">Attached</span><span dir="ltr">' + esc(e.attachmentName) + '</span></div>' : '');
-  el('mailBody').textContent = e.body;
+    (e.attachmentName ? '<div class="row"><span class="k">Attached</span><span dir="ltr">' +
+      (e.attachmentHtml
+        ? '<a href="/api/outbox/attachment?emailId=' + encodeURIComponent(e.emailId) + '" target="_blank" rel="noopener">' + esc(e.attachmentName) + '</a>'
+        : esc(e.attachmentName)) +
+      '</span></div>' : '');
+  el('mailBody').innerHTML = linkifyMail(e.body);
   el('mailNote').textContent = e.detail;
 }
 
@@ -856,17 +901,8 @@ function renderAutomation(d){
 
   var audit = d.audit || [];
   var arows = '';
-  for(var j=audit.length-1;j>=0;j--){
-    var a = audit[j];
-    arows += '<tr>'
-      + '<td class="small">' + esc(a.eventId) + '</td>'
-      + '<td class="small">' + esc(a.actorId) + '</td>'
-      + '<td class="small">' + esc(a.action) + '</td>'
-      + '<td class="small" dir="ltr">' + esc((a.previousStatus || '-') + ' → ' + (a.newStatus || '-')) + '</td>'
-      + '<td>' + (a.automatic ? '<span class="badge auto">Automatic</span>' : '') + '</td>'
-      + '</tr>';
-  }
-  el('autoAudit').querySelector('tbody').innerHTML = arows || '<tr><td colspan="5" class="note">No events yet.</td></tr>';
+  for(var j=audit.length-1;j>=0;j--){ arows += auditRowHtml(audit[j]); }
+  el('autoAudit').querySelector('tbody').innerHTML = arows || '<tr><td colspan="7" class="note">No events yet.</td></tr>';
   scheduleMailPoll(d);
 }
 
